@@ -118,6 +118,7 @@ ul {
 
 .wrong-pick {
     text-decoration: line-through;
+    color: grey;
     opacity: 0.8;
 }
 
