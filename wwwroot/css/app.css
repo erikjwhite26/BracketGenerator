@@ -1,151 +1,267 @@
-﻿@import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
+﻿/* ------------------------------------------------------ */
+/* GLOBAL RESET & BASE                                     */
+/* ------------------------------------------------------ */
+
+@import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
 
 html, body, #app {
     height: 100%;
-    min-height: 100%;
     margin: 0;
     padding: 0;
+    color: white;
 }
 
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-body {
-    position: relative;
-    background-color: #eee;
     font-family: 'Signika', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-#loading-message {
-    height: 100%;
-    margin: 0;
-    padding: 0;
+/* Global gradient background */
+body {
+    background: radial-gradient(circle at top left,
+        rgb(5, 39, 103) 0%,
+        #3a0647 60%,
+        #2a0438 100%);
+    background-attachment: fixed;
+}
+
+/* Remove old wood texture */
+body::before {
+    content: none !important;
+}
+
+.main-layout {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
 
-body::before {
-    content: "";
-    background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/732/wood-floor.jpg) no-repeat;
-    background-size: cover;
-    position: fixed;
-    top: 0px;
-    right: 0px;
-    bottom: 0px;
-    left: 0px;
-    opacity: .6;
-    z-index: -10;
+.main-layout .mud-main-content {
+    flex: 1;
 }
 
-h1:focus {
-    outline: none;
+.app-footer {
+    padding: 12px;
+    border-top: 1px solid var(--mud-palette-lines-default);
+    text-align: center;
 }
+
+/* ------------------------------------------------------ */
+/* GLOBAL LINKS & BUTTONS                                  */
+/* ------------------------------------------------------ */
 
 a, .btn-link {
-    color: #0071c1;
+    color: #64b5f6;
+    text-decoration: none;
 }
 
+a:hover {
+    color: #bbdefb;
+}
+
+/* Modern primary button */
 .btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+    background-color: #1976d2 !important;
+    border-color: #1565c0 !important;
+    color: white !important;
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
 }
 
-.content {
-    padding-top: 1.1rem;
+.btn-primary:hover {
+    background-color: #0d47a1 !important;
 }
 
+/* ------------------------------------------------------ */
+/* GLOBAL INPUTS                                            */
+/* ------------------------------------------------------ */
+
+input, textarea, select {
+    border-radius: 10px !important;
+    color: white !important;
+}
+
+.custom-input .mud-input-label {
+    color: #ff9800 !important;
+}
+
+.custom-input svg {
+    color: white !important;
+    fill: white !important;
+}
+
+/* Validation */
 .valid.modified:not([type=checkbox]) {
     outline: 1px solid #26b050;
 }
 
 .invalid {
-    outline: 1px solid red;
+    outline: 1px solid #e53935;
 }
 
 .validation-message {
-    color: red;
+    color: #ff5252;
 }
 
+/* ------------------------------------------------------ */
+/* GLOBAL CARD / PAPER                                    */
+/* ------------------------------------------------------ */
+.page-container {
+    padding: 40px 16px 60px;
+}
+
+.title-container {
+    margin-bottom: 32px;
+}
+
+.mud-paper,
+.mud-card {
+    background-color: #213b71 !important;
+    backdrop-filter: blur(18px) !important;
+    border-radius: 18px !important;
+    color: white !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45) !important;
+    cursor: pointer !important;
+}
+
+.mud-card {
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease !important;
+
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.mud-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.55) !important;
+    border-color: rgba(255,255,255,0.22);
+}
+
+.card-header-inline {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+/* ------------------------------------------------------ */
+/* DIALOG                                                 */
+/* ------------------------------------------------------ */
+
+.dialog-body {
+    background: linear-gradient(180deg,
+        rgb(5, 39, 103),
+        rgb(58, 6, 71)) !important;
+    color: white !important;
+}
+
+.dialog-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1000;
+}
+
+/* ------------------------------------------------------ */
+/* GLOBAL Title / Subtitle                                */
+/* ------------------------------------------------------ */
+.page-title {
+    font-weight: 700;             /* Stronger presence */
+    letter-spacing: 0.03em;          /* Subtle spacing for premium feel */
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.55); /* Glow for gradient backgrounds */
+}
+
+.page-subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 18px;
+    max-width: 900px;
+}
+
+/* ------------------------------------------------------ */
+/* GLOBAL ERROR UI                                          */
+/* ------------------------------------------------------ */
+
 #blazor-error-ui {
-    background: lightyellow;
-    bottom: 0;
-    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
-    display: none;
-    left: 0;
-    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffeb3b;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding: 1rem;
     position: fixed;
+    bottom: 0;
     width: 100%;
     z-index: 1000;
 }
 
-    #blazor-error-ui .dismiss {
-        cursor: pointer;
-        position: absolute;
-        right: 0.75rem;
-        top: 0.5rem;
-    }
-
-.blazor-error-boundary {
-    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
-    padding: 1rem 1rem 1rem 3.7rem;
-    color: white;
+#blazor-error-ui .dismiss {
+    color: #ffeb3b;
+    cursor: pointer;
 }
 
-.blazor-error-boundary::after {
-    content: "An error has occurred."
+/* ------------------------------------------------------ */
+/* Modern Loading Screen                                   */
+/* ------------------------------------------------------ */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top left,
+        rgb(5, 39, 103) 0%,
+        #3a0647 60%,
+        #2a0438 100%);
+    z-index: 9999;
 }
 
-.login-container.mud-paper {
-    background-color: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(4px);
-    border-radius: 12px;
-}
-
-/* Center the login card */
-.login-container {
-    max-width: 400px;
-    margin: 8rem auto;
-    padding: 2rem;
-    font-family: 'Signika', sans-serif;
-}
-
-/* Title styling */
-.login-title {
+.loading-card {
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    background: linear-gradient(180deg,
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.06));
+    backdrop-filter: blur(18px);
     text-align: center;
-    font-weight: 600;
-    color: #333;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
 }
 
-/* Inputs with softer edges */
-.login-input .mud-input-root {
-    border-radius: 8px !important;
+.loading-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.55);
 }
 
-/* Button styled to match your .btn-primary palette */
-.login-button {
-    background-color: #1b6ec2 !important;
-    color: white !important;
-    border-radius: 8px;
-    padding: 0.75rem;
-    font-weight: 600;
+.loading-spinner {
+    width: 3rem;
+    height: 3rem;
+    border: .35rem solid rgba(255,255,255,0.35);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
 }
 
-/* Button hover effect */
-.login-button:hover {
-    background-color: #155a9a !important;
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
+
+/* ------------------------------------------------------ */
+/* SPINNER                                                  */
+/* ------------------------------------------------------ */
 
 .spinner-border {
     display: inline-block;
     width: 3rem;
     height: 3rem;
-    border: .25em solid currentColor;
+    border: .25em solid rgba(255,255,255,0.4);
     border-right-color: transparent;
     border-radius: 50%;
     animation: spinner-border .75s linear infinite;
@@ -154,3 +270,404 @@ a, .btn-link {
 @keyframes spinner-border {
     to { transform: rotate(360deg); }
 }
+
+/* ------------------------------------------------------ */
+/* Bouncing Basketball Loader                             */
+/* ------------------------------------------------------ */
+.basketball-loader {
+    position: relative;
+    width: 80px;
+    height: 120px;
+    margin: 0 auto 20px auto;
+}
+
+/* Ball wrapper */
+.ball {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    left: 50%;
+    bottom: 12px; /* same as shadow height so ball touches shadow */
+    transform: translateX(-50%);
+    animation: bounce 0.6s infinite ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+}
+
+/* Basketball image */
+.ball img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transform-origin: 50% 50%;
+    animation: spin 1.2s linear infinite;
+}
+
+/* Shadow */
+.shadow {
+    width: 60px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: shadowScale 0.6s infinite ease-in-out;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0% {
+        transform: translate(-50%, 0) scale(1, 1);
+    }
+
+    50% {
+        transform: translate(-50%, -30px) scale(1.05, 0.95);
+    }
+
+    100% {
+        transform: translate(-50%, 0) scale(1, 1);
+    }
+}
+
+/* Shadow animation */
+@keyframes shadowScale {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: translateX(-50%) scale(0.7);
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.35;
+    }
+}
+
+/* Ball spin */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .ball,
+    .ball img,
+    .shadow {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* ------------------------------------------------------ */
+/* LOGIN / REGISTER / RESET DIALOG                         */
+/* ------------------------------------------------------ */
+
+.login-shell,
+.register-shell {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.login-gradient,
+.register-gradient {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top left,
+        rgb(5, 39, 103) 0%,
+        #3a0647 60%,
+        #2a0438 100%);
+    opacity: 0.9;
+    z-index: -2;
+}
+
+.login-card,
+.register-card {
+    width: 100%;
+    padding: 2rem;
+    border-radius: 18px !important;
+    background-color: white !important;
+    backdrop-filter: blur(18px) !important;
+    color: black !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45) !important;
+}
+
+.login-title,
+.register-title {
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+}
+
+.login-subtitle,
+.register-subtitle {
+    opacity: 0.85;
+    margin-bottom: 20px;
+}
+
+.login-input .mud-input-root,
+.register-input .mud-input-root {
+    border-radius: 10px !important;
+    color: black !important;
+    background-color: rgba(255,255,255,0.08) !important;
+}
+
+.login-btn,
+.register-btn {
+    margin-top: 12px;
+    border-radius: 999px !important;
+    padding: 0.75rem !important;
+    font-weight: 600;
+}
+
+.login-link,
+.register-link {
+    margin-top: 6px;
+    border-radius: 999px !important;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.login-link:hover,
+.register-link:hover {
+    opacity: 1;
+}
+
+/* Reset Password Dialog */
+.reset-dialog {
+    border-radius: 18px !important;
+    background: linear-gradient(180deg,
+        rgba(5, 39, 103, 0.55),
+        rgba(58, 6, 71, 0.55)) !important;
+    backdrop-filter: blur(18px) !important;
+    color: white !important;
+}
+
+.reset-title {
+    font-weight: 700;
+    padding: 1rem 1.5rem !important;
+}
+
+.reset-content {
+    padding: 1rem 1.5rem !important;
+}
+
+.reset-input .mud-input-root {
+    border-radius: 10px !important;
+    background-color: rgba(255,255,255,0.08) !important;
+}
+
+.reset-actions {
+    padding: 1rem 1.5rem !important;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.reset-btn,
+.reset-cancel {
+    border-radius: 999px !important;
+    font-weight: 600;
+}
+
+.reset-cancel {
+    opacity: 0.9;
+}
+
+.reset-cancel:hover {
+    opacity: 1;
+}
+
+/* ------------------------------------------------------ */
+/* ICONS                                                  */
+/* ------------------------------------------------------ */
+.about-icon { color: #ffeb3b; }
+.mens-icon { color: #ff9800; }
+.stats-icon { color: #4caf50; }
+.auto-icon { color: #00bcd4; }
+.clear-icon { color: #e91e63; }
+.womens-icon { color: #e91e63; }
+.leaderboard-icon { color: #4caf50; }
+
+/* ------------------------------------------------------ */
+/* CHAMPION TITLE                                          */
+/* ------------------------------------------------------ */
+
+.champion-title {
+    background-color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 6px;
+	align-self: center;
+    width: fit-content;
+    border-color: gold;
+    border-width: medium;
+    justify-self: center;
+}
+
+/* ------------------------------------------------------ */
+/* BRACKET GRID                                            */
+/* ------------------------------------------------------ */
+
+.bracket-body {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.bracket {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(98, 8px);
+    gap: 2px 6px;
+    grid-auto-flow: column;
+    margin: 20px auto;
+    width: 1750px;
+}
+
+.region {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(46, 8px);
+    gap: 2px 6px;
+    grid-auto-flow: column;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+/* Team boxes */
+.team {
+    background-color: white;
+    color: #111827;
+    font-size: 13px;
+    height: 24px;
+    line-height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+}
+
+.team:hover {
+    background-color: #e5e7eb;
+    cursor: pointer;
+}
+
+.team-top {
+    margin-bottom: 2px;
+}
+
+.correct-pick {
+    color: green;
+    font-weight: bold;
+}
+
+.wrong-pick {
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+/* Winner highlight */
+.winner {
+    background-color: #0A6FAC !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Matchup cards */
+.matchup {
+    grid-column: span 1;
+    grid-row: span 4;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+/* ------------------------------------------------------ */
+/* REGIOIN PLACEMENT                                      */
+/* ------------------------------------------------------ */
+.region-1 { grid-column: 1 / span 4; grid-row: 1 / span 47; }
+.region-2 { grid-column: 1 / span 4; grid-row: 53 / span 47; }
+.region-3 { grid-column: -5 / span 4; grid-row: 1 / span 47; }
+.region-4 { grid-column: -5 / span 4; grid-row: 53 / span 47; }
+.final-four {
+	grid-column: 4 / span 3;
+	grid-row: 30 / span 6;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(6, 8px);
+	gap: 2px 6px;
+	grid-auto-flow: column;
+	margin: 24px;
+
+	@media (min0width:1400px){
+		grid-column: 4 / span 3;
+	}
+}
+
+/* ------------------------------------------------------ */
+/* MATCHUP PLACEMENT                                      */
+/* ------------------------------------------------------ */
+.matchup-1, .matchup-9 { grid-row: span 4; }
+.matchup-2, .matchup-10 { grid-row: 7 / span 4; }
+.matchup-3, .matchup-11 { grid-row: 13 / span 4; }
+.matchup-4, .matchup-12 { grid-row: 19 / span 4; }
+.matchup-5, .matchup-13 { grid-row: 25 / span 4; }
+.matchup-6, .matchup-14 { grid-row: 31 / span 4; }
+.matchup-7, .matchup-15 { grid-row: 37 / span 4; }
+.matchup-8, .matchup-16 { grid-row: 43 / span 4; }
+
+.matchup-17, .matchup-25 { grid-column: -2 / span 1; grid-row: 1 / span 4; }
+.matchup-18, .matchup-26 { grid-column: -2 / span 1; grid-row: 7 / span 4; }
+.matchup-19, .matchup-27 { grid-column: -2 / span 1; grid-row: 13 / span 4; }
+.matchup-20, .matchup-28 { grid-column: -2 / span 1; grid-row: 19 / span 4; }
+.matchup-21, .matchup-29 { grid-column: -2 / span 1; grid-row: 25 / span 4; }
+.matchup-22, .matchup-30 { grid-column: -2 / span 1; grid-row: 31 / span 4; }
+.matchup-23, .matchup-31 { grid-column: -2 / span 1; grid-row: 37 / span 4; }
+.matchup-24, .matchup-32 { grid-column: -2 / span 1; grid-row: 43 / span 4; }
+
+.matchup-33, .matchup-37 { grid-column: 2 / span 1; grid-row: 4 / span 4; }
+.matchup-34, .matchup-38 { grid-column: 2 / span 1; grid-row: 16 / span 4; }
+.matchup-35, .matchup-39 { grid-column: 2 / span 1; grid-row: 28 / span 4; }
+.matchup-36, .matchup-40 { grid-column: 2 / span 1; grid-row: 40 / span 4; }
+
+.matchup-41, .matchup-45 { grid-column: -3 / span 1; grid-row: 4 / span 4; }
+.matchup-42, .matchup-46 { grid-column: -3 / span 1; grid-row: 16 / span 4; }
+.matchup-43, .matchup-47 { grid-column: -3 / span 1; grid-row: 28 / span 4; }
+.matchup-44, .matchup-48 { grid-column: -3 / span 1; grid-row: 40 / span 4; }
+
+.matchup-49, .matchup-51 { grid-column: 3 / span 1; grid-row: 10 / span 4; }
+.matchup-50, .matchup-52 { grid-column: 3 / span 1; grid-row: 34 / span 4; }
+.matchup-53, .matchup-55 { grid-column: -4 / span 1; grid-row: 10 / span 4; }
+.matchup-54, .matchup-56 { grid-column: -4 / span 1; grid-row: 34 / span 4; }
+
+.matchup-57, .matchup-58 { grid-column: 4 / span 1; grid-row: 22 / span 4; }
+.matchup-59, .matchup-60 { grid-column: -5 / span 1; grid-row: 22 / span 4; }
+
+.matchup-61 { grid-column: 1 / span 1; grid-row: 50 / span 4; }
+.matchup-62 { grid-column: 3 / span 1; grid-row: 50 / span 4; }
+.matchup-63 { grid-column: 2 / span 1; grid-row: 40 / span 4; }
+.champion { grid-column: 1 / span 4; grid-row: 0 / span 4;}

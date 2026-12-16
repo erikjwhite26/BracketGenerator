@@ -4,139 +4,46 @@
 @inject FirebaseAuthService Auth
 @inject NavigationManager Nav
 
-<div class="top-row navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">
-            <MudIcon Icon="@Icons.Material.Filled.Home" Class="me-2" />
-            March Madness
-        </a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</div>
-
-<AuthorizeView>
-    <Authorized>  
-        <div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
-            <nav class="flex-column">
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href=@($"bracket/{Constants.URL_MENS}") Match="NavLinkMatch.All">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Class="me-2" />
-                        Men's Bracket
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href=@($"bracket/{Constants.URL_WOMENS}") Match="NavLinkMatch.All">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Class="me-2" />
-                        Women's Bracket
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="leaderboard">
-                        <MudIcon Icon="@Icons.Material.Filled.Leaderboard" Class="me-2" />
-                        Leaderboard
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="stats">
-                        <MudIcon Icon="@Icons.Material.Filled.PieChart" Class="me-2" />
-                        Stats
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="about">
-                        <MudIcon Icon="@Icons.Material.Filled.Info" Class="me-2" />
-                        About
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="login" @onclick="@(() => Logout())">
-                        <MudIcon Icon="@Icons.Material.Filled.Logout" Class="me-2" />
-                        Logout
-                    </NavLink>
-                </div>
-
-            </nav>
-        </div>
-    </Authorized>
-
-    <NotAuthorized>
-        <div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
-            <nav class="flex-column">
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href=@($"bracket/{Constants.URL_MENS}") Match="NavLinkMatch.All">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Class="me-2" />
-                        Men's Bracket
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href=@($"bracket/{Constants.URL_WOMENS}") Match="NavLinkMatch.All">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Class="me-2" />
-                        Women's Bracket
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="leaderboard">
-                        <MudIcon Icon="@Icons.Material.Filled.Leaderboard" Class="me-2" />
-                        Leaderboard
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="stats">
-                        <MudIcon Icon="@Icons.Material.Filled.PieChart" Class="me-2" />
-                        Stats
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="about">
-                        <MudIcon Icon="@Icons.Material.Filled.Info" Class="me-2" />
-                        About
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="login" Match="NavLinkMatch.All">
-                        <MudIcon Icon="@Icons.Material.Filled.Login" Class="me-2" />
-                        Login
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="register" Match="NavLinkMatch.All">
-                        <MudIcon Icon="@Icons.Material.Filled.Person" Class="me-2" />
-                        Register
-                    </NavLink>
-                </div>
-
-            </nav>
-        </div>
-    </NotAuthorized>
-</AuthorizeView>
+<MudHidden Breakpoint="Breakpoint.None">
+    <MudAppBar Elevation="1" Dense="true" Style="background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%)">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Style="color: white" OnClick="@ToggleMenu" Edge="Edge.Start"/>
+        <MudButton StartIcon="@Icons.Material.Filled.Home" Color="Color.Warning" OnClick="NavigateHome" Variant="Variant.Text">March Madness</MudButton>
+        <MudSpacer/>
+        <MudText>Bracketology</MudText>
+    </MudAppBar>
+    <MudDrawer @bind-Open="@_menuOpen" Variant="@DrawerVariant.Persistent" ClipMode="DrawerClipMode.Docked" Style="background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%)">
+        <MudNavMenu Class="mm-navmenu" Color="Color.Warning">
+            <MudNavLink Href=@($"bracket/{Constants.URL_MENS}") Icon="@Icons.Material.Filled.SportsBasketball" IconColor="Color.Warning" Style="color: white">Men's Bracket</MudNavLink>
+            <MudNavLink Href=@($"bracket/{Constants.URL_WOMENS}") Icon="@Icons.Material.Filled.SportsBasketball" IconColor="Color.Warning" Style="color: white">Women's Bracket</MudNavLink>
+            <MudNavLink Href="leaderboard" Icon="@Icons.Material.Filled.Leaderboard" IconColor="Color.Success" Style="color: white">Leaderboard</MudNavLink>
+            <MudNavLink Href="stats" Icon="@Icons.Material.Filled.PieChart" IconColor="Color.Primary" Style="color: white">Stats</MudNavLink>
+            <MudNavLink Href="about" Icon="@Icons.Material.Filled.Info" IconColor="Color.Primary" Style="color: white">About</MudNavLink>
+            <AuthorizeView>
+                <Authorized>
+                    <MudNavLink Icon="@Icons.Material.Filled.Logout" IconColor="Color.Error" OnClick="Logout" Style="color: white; cursor:pointer;">Logout</MudNavLink>
+                </Authorized>
+                <NotAuthorized>
+                    <MudNavLink Href="login" Icon="@Icons.Material.Filled.Login" IconColor="Color.Error" Style="color: white; cursor:pointer;">Login</MudNavLink>
+                    <MudNavLink Href="register" Icon="@Icons.Material.Filled.Person" IconColor="Color.Error" Style="color: white; cursor:pointer;">Register</MudNavLink>
+                </NotAuthorized>
+            </AuthorizeView>
+        </MudNavMenu>
+    </MudDrawer>
+</MudHidden>
 
 @code {
-    private bool collapseNavMenu = true;
+    private bool _menuOpen;
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
+    private void ToggleMenu()
     {
-        collapseNavMenu = !collapseNavMenu;
+        _menuOpen = !_menuOpen;
     }
-    
-    async Task Logout()
+
+    private async Task NavigateHome() => Nav.NavigateTo("./");
+
+    private async Task Logout()
     {
         await Auth.Logout();
+        Nav.NavigateTo("./login");
     }
 }

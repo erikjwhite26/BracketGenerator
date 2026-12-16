@@ -1,0 +1,77 @@
+@using BlazorApp.Entities
+<MudDialog Class="dialog-body">
+    <DialogContent>
+        <!-- Full NCAA Bracket Layout -->
+        <div class="bracket-body">
+            <div class="bracket">
+                @foreach (var regionalMatchup in TourneyGroup.RegionalMatchupGroups)
+                {
+                    <div class="region @regionalMatchup.RegionalMatchupDetails.RegionalClass">
+                        @if(@regionalMatchup.RegionalMatchupDetails.RegionalClass == "final-four")
+                        {									
+                            <!-- Champion -->
+                            <div class="matchup champion champion-title @GetChampionCssClass()">Champion: @TourneyGroup.Champion</div>
+                        }
+                        @foreach (var matchupGroup in regionalMatchup.RegionalMatchupDetails.RegionalMatchups)
+                        {
+                            <ul class="matchup @matchupGroup.Matchup.MatchupClass">
+                                <li class="team team-top @GetTeamCssClass(regionalMatchup.Id, matchupGroup.Id, matchupGroup.Matchup.Team1.Name, 1)">
+                                    @matchupGroup.Matchup.Team1.Seed @matchupGroup.Matchup.Team1.Name
+                                </li>
+
+                                <li class="team team-bottom @GetTeamCssClass(regionalMatchup.Id, matchupGroup.Id, matchupGroup.Matchup.Team2.Name, 2)">
+                                    @matchupGroup.Matchup.Team2.Seed @matchupGroup.Matchup.Team2.Name
+                                </li>
+                            </ul>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Close" Style="color: white;">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter]
+    public TourneyGroup TourneyGroup { get; set; } = new();
+    [Parameter]
+    public TourneyGroup OfficialBracket { get; set; } = new();
+
+    private void Close()
+    {
+        MudDialog.Close();
+    }
+    	private string GetTeamCssClass(int regionId, int matchupId, string? teamName, int teamNumber)
+	{
+		// Find the matching region in the official bracket
+		var officialRegion = OfficialBracket.RegionalMatchupGroups
+			.FirstOrDefault(r => r.Id == regionId);
+
+		if (officialRegion == null)
+			return "";
+
+		// Find the matching matchup
+		var officialMatchup = officialRegion.RegionalMatchupDetails.RegionalMatchups
+			.FirstOrDefault(m => m.Id == matchupId);
+
+		if (officialMatchup == null || officialMatchup.Matchup.Round == 1 
+			|| (teamNumber == 1 && string.IsNullOrWhiteSpace(officialMatchup.Matchup.Team1.Name))
+			|| (teamNumber == 2 && string.IsNullOrWhiteSpace(officialMatchup.Matchup.Team2.Name)))
+			return "";
+
+		// Determine the official winner
+		// Compare the team name to the official winner
+		if (officialMatchup.Matchup.Team1.Name == teamName || officialMatchup.Matchup.Team2.Name == teamName)
+			return "correct-pick";
+
+		return "wrong-pick";
+	}
+
+	private string GetChampionCssClass() => TourneyGroup.Champion == OfficialBracket.Champion ? "correct-pick" : "wrong-pick";
+}

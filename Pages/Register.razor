@@ -3,49 +3,60 @@
 @inject FirebaseAuthService Auth
 @inject NavigationManager Nav
 
-<MudPaper Class="login-container" Elevation="10">
-    <MudText Typo="Typo.h4" Class="mb-4 login-title">Create Account</MudText>
+<MudContainer MaxWidth="MaxWidth.False" Class="page-container">
 
-    @if (!string.IsNullOrEmpty(error))
-    {
-        <MudAlert Severity="Severity.Error" Dense="true" Class="mb-3">
-            @error
-        </MudAlert>
-    }
+    <MudContainer MaxWidth="MaxWidth.Medium">
+        <MudCard Elevation="0" Class="login-card">
+            <MudCardContent>
 
-    <MudTextField @bind-Value="email"
-                  Label="Email"
-                  Variant="Variant.Outlined"
-                  FullWidth="true"
-                  Adornment="Adornment.Start"
-                  AdornmentIcon="@Icons.Material.Filled.Email"
-                  Class="mb-3 login-input" />
+                <MudText Class="register-title" Typo="Typo.inherit">Create Your Account</MudText>
+                <MudText Class="register-subtitle">
+                    Join the bracket challenge and start building your winning picks.
+                </MudText>
 
-    <MudTextField @bind-Value="password"
-                  Label="Password"
-                  Variant="Variant.Outlined"
-                  FullWidth="true"
-                  InputType="InputType.Password"
-                  Adornment="Adornment.Start"
-                  AdornmentIcon="@Icons.Material.Filled.Lock"
-                  Class="mb-4 login-input" />
+                @if (!string.IsNullOrEmpty(error))
+                {
+                    <MudAlert Severity="Severity.Error" Dense="true" Class="mb-3 register-error">
+                        @error
+                    </MudAlert>
+                }
 
-    <MudButton Variant="Variant.Filled"
-               Color="Color.Primary"
-               FullWidth="true"
-               Class="login-button mb-2"
-               OnClick="RegisterUser">
-        Register
-    </MudButton>
+                <MudTextField @bind-Value="email"
+                            Label="Email"
+                            Variant="Variant.Outlined"
+                            FullWidth="true"
+                            Adornment="Adornment.Start"
+                            AdornmentIcon="@Icons.Material.Filled.Email"
+                            Class="register-input" />
 
-    <MudButton Variant="Variant.Text"
-               Color="Color.Primary"
-               FullWidth="true"
-               Class="register-button"
-               OnClick="LoginUser">
-        Already have an account? Login
-    </MudButton>
-</MudPaper>
+                <MudTextField @bind-Value="password"
+                            Label="Password"
+                            Variant="Variant.Outlined"
+                            FullWidth="true"
+                            InputType="InputType.Password"
+                            Adornment="Adornment.Start"
+                            AdornmentIcon="@Icons.Material.Filled.Lock"
+                            Class="register-input" />
+
+                <MudButton Variant="Variant.Filled"
+                        Color="Color.Primary"
+                        FullWidth="true"
+                        Class="register-btn"
+                        OnClick="RegisterUser">
+                    Create Account
+                </MudButton>
+
+                <MudButton Variant="Variant.Text"
+                        Color="Color.Secondary"
+                        FullWidth="true"
+                        Class="register-link"
+                        OnClick="LoginUser">
+                    Already have an account? Log In
+                </MudButton>
+            </MudCardContent>
+        </MudCard>
+    </MudContainer>
+</MudContainer>
 
 @code {
     string email = "";
@@ -67,13 +78,6 @@
 
     async Task LoginUser()
     {
-        try
-        {
-            Nav.NavigateTo("./login");
-        }
-        catch (Exception ex)
-        {
-            error = HelperFunctions.GetFriendlyFirebaseAuthError(ex);
-        }
+        Nav.NavigateTo("./login");
     }
 }

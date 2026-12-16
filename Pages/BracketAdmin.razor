@@ -7,6 +7,7 @@
 @inject IJSRuntime JS;
 @inject FirestoreCacheService cache;
 @inject FirebaseAuthStateProvider AuthStateProvider
+@inject HttpClient Http
 
 <PageTitle>Bracket Admin</PageTitle>
 
@@ -25,10 +26,16 @@
 		<MudGrid>
             <AuthorizeView>
                 <Authorized>
-                    <MudItem xs="12" sm="6" Class="ml-auto">
+                    <MudItem xs="12" sm="3" Class="ml-auto">
+                        <MudButton Variant="Variant.Filled"Size="Size.Large" FullWidth="true" @onclick="() => LoadBracket()" Color="Color.Success">Load Bracket</MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="3" Class="ml-auto">
                         <MudButton Variant="Variant.Filled"Size="Size.Large" FullWidth="true" @onclick="() => SaveBracket()" Color="Color.Success">Save Bracket</MudButton>
                     </MudItem>
-                    <MudItem xs="12" sm="6" Class="ml-auto">
+                    <MudItem xs="12" sm="3" Class="ml-auto">
+                        <MudButton Variant="Variant.Filled"Size="Size.Large" FullWidth="true" @onclick="() => UpdateUserBrackets()" Color="Color.Info">Update User Brackets</MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="3" Class="ml-auto">
                         <MudButton Variant="Variant.Filled"Size="Size.Large" FullWidth="true" @onclick="() => Clear()" Color="Color.Warning">Clear Bracket</MudButton>
                     </MudItem>
                 </Authorized>
@@ -37,24 +44,28 @@
 	</MudItem>
 	<MudItem xs="12">
 	<div class="bracket-body">
-		<h2 class="champion">Champion: @Champion</h2>
 		<div class="bracket">
-			@foreach (var regionalMatchup in RegionalMatchupGroups)
+			@foreach (var regionalMatchup in OfficialBracket.RegionalMatchupGroups)
 			{
 				<div class="region @regionalMatchup.RegionalMatchupDetails.RegionalClass">
+                    @if(@regionalMatchup.RegionalMatchupDetails.RegionalClass == "final-four")
+                    {									
+                        <!-- Champion -->
+                        <input class="matchup champion champion-title champion-input" @bind-value="Champion"/>
+                    }
 					@foreach (var matchupGroup in regionalMatchup.RegionalMatchupDetails.RegionalMatchups)
 					{
 						<ul class="matchup @matchupGroup.Matchup.MatchupClass">
 							<li class="team team-top">
                                 <input class="team-input"
                                     value="@matchupGroup.Matchup.Team1.Name"
-                                    @oninput="e => matchupGroup.Matchup.Team1.Name = e.Value?.ToString()" />
+                                    @oninput="e => matchupGroup.Matchup.Team1.Name = e.Value?.ToString() ?? string.Empty" />
                             </li>
 
                             <li class="team team-bottom">
                                 <input class="team-input"
                                     value="@matchupGroup.Matchup.Team2.Name"
-                                    @oninput="e => matchupGroup.Matchup.Team2.Name = e.Value?.ToString()" />
+                                    @oninput="e => matchupGroup.Matchup.Team2.Name = e.Value?.ToString() ?? string.Empty" />
                             </li>
 						</ul>
 					}
@@ -67,12 +78,13 @@
 
 @code 
 {
-    private List<RegionalMatchupGroup> RegionalMatchupGroups = new();
+    private TourneyGroup OfficialBracket = new();
     private string BracketName = Constants.BRACKET_MEN;
-	private string Champion = "";
+	private string Champion = string.Empty;
+	private Dictionary<string, TeamStats> AiStats = new();
 
     private void Clear(){
-        foreach(var tourneyMatchup in RegionalMatchupGroups){
+        foreach(var tourneyMatchup in OfficialBracket.RegionalMatchupGroups){
             foreach(var regionalMatchup in tourneyMatchup.RegionalMatchupDetails.RegionalMatchups){
                 regionalMatchup.Matchup.Team1 = new Team(){};
                 regionalMatchup.Matchup.Team2 = new Team(){};
@@ -85,7 +97,11 @@
             this.BracketName = bracketName;
             var tourneyGroup = new TourneyGroup();
             var tourneyGroupRs = await JS.InvokeAsync<TourneyGroup>(Constants.FUNCTION_RETRIEVE_BRACKETS, this.BracketName, tourneyGroup);
-            this.RegionalMatchupGroups = tourneyGroupRs.RegionalMatchupGroups;
+            this.OfficialBracket = tourneyGroupRs;
+            this.Champion = tourneyGroupRs.Champion;
+            var aiStatsFile = bracketName == Constants.BRACKET_MEN ? Constants.STATS_AI_FILE_MEN : Constants.STATS_AI_FILE_WOMEN;
+			var aiList = await Http.GetFromJsonAsync<List<TeamStats>>(aiStatsFile);
+			this.AiStats = aiList!.ToDictionary(t => t.Name);
             StateHasChanged();
         }
         catch(Exception e){
@@ -94,11 +110,89 @@
         return true;
     }
 
+    private async Task<bool> LoadBracket()
+    {
+        try
+        {
+            var missingTeams = FindMissingTeams();
+
+            if (missingTeams.Any())
+            {
+                Console.WriteLine("Missing Teams:");
+
+                foreach (var team in missingTeams)
+                {
+                    Console.WriteLine(team);
+                }
+            }
+            else
+            {
+                Console.WriteLine("All bracket teams found in stats file.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+        return true;
+    }
+
+    private List<string> FindMissingTeams()
+    {
+        // Teams available in stats file
+        var statsTeams = this.AiStats.Keys
+            .Select(NormalizeTeamName)
+            .ToHashSet();
+
+        var missingTeams = this.OfficialBracket.RegionalMatchupGroups
+            .SelectMany(r => r.RegionalMatchupDetails.RegionalMatchups)
+            .Where(m => m.Matchup.Round == 1)
+            .SelectMany(m => new[]
+            {
+                m.Matchup.Team1.Name,
+                m.Matchup.Team2.Name
+            })
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Distinct()
+            .Where(name => !statsTeams.Contains(NormalizeTeamName(name)))
+            .OrderBy(x => x)
+            .ToList();
+
+        return missingTeams;
+    }
+
+    private static string NormalizeTeamName(string name)
+    {
+        return name
+            .Trim()
+            .Replace("'", "")
+            .Replace("’", "")
+            .ToLowerInvariant();
+    }
+
     private async Task<bool> SaveBracket()
     {
         try
         {
-            await JS.InvokeVoidAsync(Constants.FUNCTION_ADD_BRACKET, this.BracketName, HelperFunctions.ConvertBracket(this.RegionalMatchupGroups));
+            await JS.InvokeVoidAsync(Constants.FUNCTION_ADD_BRACKET, this.BracketName, this.Champion, HelperFunctions.ConvertBracket(this.OfficialBracket.RegionalMatchupGroups));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+        return true;
+    }
+
+    private async Task<bool> UpdateUserBrackets()
+    {
+        try
+        {
+            var userBrackets = await JS.InvokeAsync<List<TourneyGroup>>(Constants.FUNCTION_RETRIEVE_ALL_USER_BRACKETS);
+            var genderUserBrackets = userBrackets.Where(t => t.BracketType == this.BracketName).ToList();
+            HelperFunctions.SyncTeamNamesAcrossBrackets(genderUserBrackets, this.OfficialBracket);
+            foreach(var bracket in genderUserBrackets){
+                await JS.InvokeVoidAsync(Constants.FUNCTION_UPDATE_USER_BRACKET, bracket.UserId, this.BracketName, bracket.Id, bracket.Champion, HelperFunctions.ConvertBracket(bracket.RegionalMatchupGroups));
+            }
         }
         catch (Exception ex)
         {

@@ -4,44 +4,73 @@
 
 @inject IJSRuntime JS;
 @inject FirebaseAuthStateProvider Auth
+@inject IDialogService DialogService
 
 <PageTitle>Leaderboard</PageTitle>
 
 @if(IsLoading){
-	<div id="loading-message">
-		<h1>Loading the Madness</h1>
-		<div class="spinner-border" role="status"></div>
-	</div>
+    <div id="loading-screen">
+        <div class="loading-card">
+            <div class="basketball-loader" aria-hidden="true">
+            <div class="ball">
+                <img src="/images/basketball.png" alt="Bouncing basketball" />
+            </div>
+            <div class="shadow"></div>
+            </div>
+
+            <h1 class="loading-title">Loading the Leaders</h1>
+        </div>
+    </div>
 }else{
-<MudContainer MaxWidth="MaxWidth.Large" Class="mt-6 mb-10">
+<MudContainer MaxWidth="MaxWidth.False" Class="page-container">
 
-    <MudText Typo="Typo.h4" Class="mb-4">Leaderboard</MudText>
+    <!-- Title Card -->    
+    <MudContainer MaxWidth="MaxWidth.Large" Class="title-container">
+        <MudCard Elevation="0">
+            <MudCardContent>
+                <MudText Typo="Typo.h3" Class="page-title">
+                    Leaderboard
+                </MudText>
 
-    <!-- Gender Toggle -->
-    <MudToggleGroup T="string" Value="@SelectedGender" ValueChanged="OnGenderChanged" Outlined="true" Delimiters="true" Size="Size.Medium" Color="Color.Primary">
-        <MudToggleItem Value="@Constants.URL_MENS">Men's Bracket</MudToggleItem>
-        <MudToggleItem Value="@Constants.URL_WOMENS">Women's Bracket</MudToggleItem>
-    </MudToggleGroup>
+                <MudText Typo="Typo.subtitle1" Class="page-subtitle">
+                    Track your bracket’s performance in real time.
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+    </MudContainer>
 
-    <!-- Leaderboard Table -->
-    <MudTable Items="RankedBrackets"
-            Hover="true"
-            Dense="true"
-            Elevation="2"
-            RowClassFunc="GetRowClass">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <!-- Gender Toggle -->
+        <MudToggleGroup T="string" Value="@SelectedGender" ValueChanged="OnGenderChanged" Outlined="true" Delimiters="true" Size="Size.Medium" Color="Color.Warning">
+            <MudToggleItem Value="@Constants.URL_MENS">Men's Bracket</MudToggleItem>
+            <MudToggleItem Value="@Constants.URL_WOMENS">Women's Bracket</MudToggleItem>
+        </MudToggleGroup>
 
-        <HeaderContent>
-            <MudTh>Rank</MudTh>
-            <MudTh>Bracket Name</MudTh>
-            <MudTh>Points</MudTh>
-        </HeaderContent>
+        <!-- Leaderboard Table -->
+        <MudTable T="LeaderboardEntry"
+                Items="RankedBrackets"
+                Hover="true"
+                Dense="true"
+                Elevation="2"
+                RowClassFunc="GetRowClass"
+                Breakpoint="Breakpoint.None"
+                OnRowClick="@(async e => await ShowBracket(e.Item))">
 
-        <RowTemplate>
-            <MudTd DataLabel="Rank">@context.Rank</MudTd>
-            <MudTd DataLabel="Bracket">@context.Bracket.Id</MudTd>
-            <MudTd DataLabel="Points">@context.Points</MudTd>
-        </RowTemplate>
-    </MudTable>
+            <HeaderContent>
+                <MudTh>Rank</MudTh>
+                <MudTh>Bracket Name</MudTh>
+                <MudTh>Points</MudTh>
+                <MudTh>Percent Correct</MudTh>
+            </HeaderContent>
+
+            <RowTemplate>
+                <MudTd DataLabel="Rank">@context.Rank</MudTd>
+                <MudTd DataLabel="Bracket">@context.Bracket.Id</MudTd>
+                <MudTd DataLabel="Points"><b>@context.Points</b> / @PossiblePoints</MudTd>
+                <MudTd DataLabel="PercentCorrect">@context.PercentCorrect%</MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudContainer>
 </MudContainer>
 }
 
@@ -49,13 +78,15 @@
     private bool IsLoading { get; set; } = true;
     private string? CurrentUserId;
     private string SelectedGender = Constants.URL_MENS;
-    private string GenderBracketId = Constants.BRACKET_MEN;
-    private List<RegionalMatchupGroup> OfficialMensBracket = new();
-    private List<RegionalMatchupGroup> OfficialWomensBracket = new();
+    private TourneyGroup OfficialMensBracket = new();
+    private TourneyGroup OfficialWomensBracket = new();
     private List<TourneyGroup> UserBrackets = new();
     private List<LeaderboardEntry> RankedBrackets = new();
     private List<LeaderboardEntry> RankedMensBrackets = new();
     private List<LeaderboardEntry> RankedWomensBrackets = new();
+    private int PossiblePoints = 0;
+    private int PossiblePointsMen = 0;
+    private int PossiblePointsWomen = 0;
 
     protected override async Task OnInitializedAsync()
     {
@@ -66,6 +97,7 @@
         CurrentUserId = await GetUserIdAsync();
         // default to men's on first load
         RankedBrackets = RankedMensBrackets;
+        PossiblePoints = PossiblePointsMen;
         IsLoading = false;
     }
 
@@ -75,11 +107,11 @@
         try{
             var tourneyGroup = new TourneyGroup();
             var tourneyGroupRs = await JS.InvokeAsync<TourneyGroup>(Constants.FUNCTION_RETRIEVE_BRACKETS, Constants.BRACKET_MEN, tourneyGroup);
-            this.OfficialMensBracket = tourneyGroupRs.RegionalMatchupGroups;
+            this.OfficialMensBracket = tourneyGroupRs;
 
             var tourneyGroupW = new TourneyGroup();
             var tourneyGroupRsW = await JS.InvokeAsync<TourneyGroup>(Constants.FUNCTION_RETRIEVE_BRACKETS, Constants.BRACKET_WOMEN, tourneyGroup);
-            this.OfficialWomensBracket = tourneyGroupRsW.RegionalMatchupGroups;
+            this.OfficialWomensBracket = tourneyGroupRsW;
         }
         catch(Exception e){
             Console.Write(e);
@@ -99,22 +131,34 @@
 
     private async Task<bool> LoadLeaderboard()
     {
-        RankedMensBrackets = await CalculateLeaderboard(OfficialMensBracket, Constants.BRACKET_MEN);
-        RankedWomensBrackets = await CalculateLeaderboard(OfficialWomensBracket, Constants.BRACKET_WOMEN);
+        (RankedMensBrackets, PossiblePointsMen) = await CalculateLeaderboard(OfficialMensBracket, Constants.BRACKET_MEN);
+        (RankedWomensBrackets, PossiblePointsWomen) = await CalculateLeaderboard(OfficialWomensBracket, Constants.BRACKET_WOMEN);
         return true;
     }
 
-    private async Task<List<LeaderboardEntry>> CalculateLeaderboard(List<RegionalMatchupGroup> matchups, string bracketType)
+    private async Task<(List<LeaderboardEntry>,int)> CalculateLeaderboard(TourneyGroup matchups, string bracketType)
     {
+        var (totalPoints, totalPicks) = HelperFunctions.GetPossiblePoints(matchups);
+        Console.Write("Total Picks: " + totalPicks);
+
         var entries = UserBrackets
             .Where(t => t.BracketType == bracketType)
-            .Select(b => new LeaderboardEntry
+            .Select(b =>
             {
-                UserId = b.UserId,
-                Bracket = b,
-                Points = HelperFunctions.GetBracketPoints(matchups, b)
+                var (points, picks) = HelperFunctions.GetBracketPoints(matchups, b);
+
+                return new LeaderboardEntry
+                {
+                    UserId = b.UserId,
+                    Bracket = b,
+                    Points = points,
+                    PercentCorrect = totalPicks == 0
+                        ? 0
+                        : (int)((picks / (double)totalPicks) * 100)
+                };
             })
             .ToList();
+
 
         // sort + rank unchanged...
         entries = entries.OrderByDescending(e => e.Points).ToList();
@@ -134,7 +178,7 @@
             rank++;
         }
 
-        return entries;
+        return (entries, totalPoints);
     }
 
     private async Task OnGenderChanged(string gender)
@@ -142,11 +186,11 @@
         IsLoading = true;
         SelectedGender = gender;
         if(gender == Constants.URL_WOMENS){
-            GenderBracketId = Constants.BRACKET_WOMEN;
             RankedBrackets = RankedWomensBrackets;
+            PossiblePoints = PossiblePointsWomen;
         }else{
-            GenderBracketId = Constants.BRACKET_MEN;
             RankedBrackets = RankedMensBrackets;
+            PossiblePoints = PossiblePointsMen;
         }
         IsLoading = false;
     }
@@ -156,9 +200,39 @@
     public class LeaderboardEntry
     {
         public TourneyGroup Bracket { get; set; } = new();
-        public string UserId { get; set; }
+        public string UserId { get; set; } = string.Empty;
         public int Points { get; set; }
         public int Rank { get; set; }
+        public int PercentCorrect { get; set; }
+    }
+
+    private async Task OnRowClicked(TableRowClickEventArgs<LeaderboardEntry> args)
+    {
+        await ShowBracket(args.Item);
+    }
+    
+    private async Task ShowBracket(LeaderboardEntry? entry)
+    {
+        if (entry is null)
+            return;
+
+        var officialBracket = SelectedGender == Constants.URL_MENS ? this.OfficialMensBracket : this.OfficialWomensBracket;
+        var parameters = new DialogParameters<LeaderboardBracketDialog>
+        {
+            { x => x.TourneyGroup, entry.Bracket },
+            { x => x.OfficialBracket, officialBracket }
+        };
+
+        var options = new DialogOptions
+        {
+            MaxWidth = MaxWidth.ExtraExtraLarge,
+            FullWidth = true
+        };
+
+        await DialogService.ShowAsync<LeaderboardBracketDialog>(
+            entry.Bracket.Id,
+            parameters,
+            options);
     }
 }
 

@@ -7,11 +7,11 @@ public class TourneyGroup : IEquatable<TourneyGroup>{
         this.RegionalMatchupGroups = RegionalMatchupGroups;
     }
     
-    public string Id {get;set;}
-    public string? BracketType {get;set;}
-    public string? UserId {get;set;}
-    public string Champion {get;set;}
-    public List<RegionalMatchupGroup> RegionalMatchupGroups {get;set;}
+    public string Id {get;set;} = string.Empty;
+    public string BracketType {get;set;} = string.Empty;
+    public string UserId {get;set;} = string.Empty;
+    public string Champion {get;set;} = string.Empty;
+    public List<RegionalMatchupGroup> RegionalMatchupGroups {get;set;} = [];
 
     public bool Equals(TourneyGroup? other)
     {

@@ -16,6 +16,7 @@ builder.Services.AddScoped<FirebaseAuthService>();
 builder.Services.AddScoped<AuthenticationStateProvider, FirebaseAuthStateProvider>();
 builder.Services.AddScoped<FirebaseAuthStateProvider>();
 builder.Services.AddScoped<FirestoreCacheService>();
+builder.Services.AddSingleton<BracketAiService>();
 builder.Services.AddAuthorizationCore();
 
 await builder.Build().RunAsync();

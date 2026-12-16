@@ -1,31 +1,43 @@
 @page "/stats"
 @using BlazorApp.Data
 @using BlazorApp.Entities
-@using Microsoft.AspNetCore.Authorization
 @inject IJSRuntime JS
 @inject FirestoreCacheService cache
 
 <PageTitle>Stats</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-6 mb-10">
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="page-container">
 
-    <MudText Typo="Typo.h3" Class="mb-2">Stats</MudText>
-    <MudText Typo="Typo.subtitle1" Class="mb-4">
-        These tables show the values used when determining Auto‑Fill outcomes.
-    </MudText>
+    <!-- Title Card -->    
+    <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="title-container">
+        <MudCard Elevation="0">
+            <MudCardContent>
+                <MudText Typo="Typo.h3" Class="page-title">
+                    Auto‑Fill Stats & Probabilities
+                </MudText>
 
-    <MudGrid GutterSize="3">
+                <MudText Typo="Typo.subtitle1" Class="page-subtitle">
+                    These numbers power the math, history, and probability behind your bracket.
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+    </MudContainer>
+
+    <MudGrid>
 
         <!-- Mathematical Stats -->
         <MudItem xs="12">
-            <MudCard Elevation="3" Class="pa-4 h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px; overflow-x: scroll;">
+            <MudCard Elevation="6" Class="stats-card pa-4">
                 <MudCardContent>
 
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.Calculate" Size="Size.Medium" Class="mr-2" />
+                    <div class="stats-card-header">
+                        <MudIcon Icon="@Icons.Material.Filled.Calculate" Size="Size.Large" Class="stats-icon math-icon" />
                         <MudText Typo="Typo.h5">Mathematical Stats</MudText>
-                    </MudStack>
+                    </div>
+
+                    <MudText Typo="Typo.body2" Class="stats-body">
+                        Probability formula: <b>Team2Seed ÷ (Team1Seed + Team2Seed)</b>
+                    </MudText>
 
                     <div class="stats-table-wrapper">
                         <table class="stat-table">
@@ -60,14 +72,17 @@
 
         <!-- Historical Men's Stats -->
         <MudItem xs="12">
-            <MudCard Elevation="3" Class="pa-4 h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px; overflow-x: scroll;">
+            <MudCard Elevation="6" Class="stats-card pa-4">
                 <MudCardContent>
 
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.History" Size="Size.Medium" Class="mr-2" />
+                    <div class="stats-card-header">
+                        <MudIcon Icon="@Icons.Material.Filled.History" Size="Size.Large" Class="stats-icon hist-icon" />
                         <MudText Typo="Typo.h5">Historical Men's Stats</MudText>
-                    </MudStack>
+                    </div>
+
+                    <MudText Typo="Typo.body2" Class="stats-body">
+                        Real seed‑vs‑seed outcomes from past tournaments.
+                    </MudText>
 
                     <div class="stats-table-wrapper">
                         <table class="stat-table">
@@ -87,10 +102,10 @@
                                         <th>@seed.Id</th>
                                         @foreach (var stat in seed.Stats)
                                         {
-											int seedIdInt = int.TryParse(seed.Id, out var parsed) ? parsed : -1;
-											<td class="@((stat.Id == seedIdInt) ? "highlight-cell" : "")">
-												@stat.Probability
-											</td>
+                                            int seedIdInt = int.TryParse(seed.Id, out var parsed) ? parsed : -1;
+                                            <td class="@((stat.Id == seedIdInt) ? "highlight-cell" : "")">
+                                                @stat.Probability
+                                            </td>
                                         }
                                     </tr>
                                 }
@@ -104,14 +119,17 @@
 
         <!-- Historical Women's Stats -->
         <MudItem xs="12">
-            <MudCard Elevation="3" Class="pa-4 h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px; overflow-x: scroll;">
+            <MudCard Elevation="6" Class="stats-card pa-4">
                 <MudCardContent>
 
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.History" Size="Size.Medium" Class="mr-2" />
+                    <div class="stats-card-header">
+                        <MudIcon Icon="@Icons.Material.Filled.History" Size="Size.Large" Class="stats-icon hist-icon" />
                         <MudText Typo="Typo.h5">Historical Women's Stats</MudText>
-                    </MudStack>
+                    </div>
+
+                    <MudText Typo="Typo.body2" Class="stats-body">
+                        Real seed‑vs‑seed outcomes from women's tournament history.
+                    </MudText>
 
                     <div class="stats-table-wrapper">
                         <table class="stat-table">
@@ -131,10 +149,10 @@
                                         <th>@seed.Id</th>
                                         @foreach (var stat in seed.Stats)
                                         {
-											int seedIdInt = int.TryParse(seed.Id, out var parsed) ? parsed : -1;
-											<td class="@((stat.Id == seedIdInt) ? "highlight-cell" : "")">
-												@stat.Probability
-											</td>
+                                            int seedIdInt = int.TryParse(seed.Id, out var parsed) ? parsed : -1;
+                                            <td class="@((stat.Id == seedIdInt) ? "highlight-cell" : "")">
+                                                @stat.Probability
+                                            </td>
                                         }
                                     </tr>
                                 }
@@ -148,14 +166,17 @@
 
         <!-- 538 Men's Stats -->
         <MudItem xs="12">
-            <MudCard Elevation="3" Class="pa-4 h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px; overflow-x: scroll;">
+            <MudCard Elevation="6" Class="stats-card pa-4">
                 <MudCardContent>
 
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5">538 Men's Stats</MudText>
-                    </MudStack>
+                    <div class="stats-card-header">
+                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Class="stats-icon odds-icon" />
+                        <MudText Typo="Typo.h5">FiveThirtyEight Men's Odds</MudText>
+                    </div>
+
+                    <MudText Typo="Typo.body2" Class="stats-body">
+                        Round‑by‑round probabilities for each team.
+                    </MudText>
 
                     <div class="stats-table-wrapper">
                         <table class="stat-table">
@@ -186,14 +207,17 @@
 
         <!-- 538 Women's Stats -->
         <MudItem xs="12">
-            <MudCard Elevation="3" Class="pa-4 h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px; overflow-x: scroll;">
+            <MudCard Elevation="6" Class="stats-card pa-4">
                 <MudCardContent>
 
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5">538 Women's Stats</MudText>
-                    </MudStack>
+                    <div class="stats-card-header">
+                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Class="stats-icon odds-icon" />
+                        <MudText Typo="Typo.h5">FiveThirtyEight Women's Odds</MudText>
+                    </div>
+
+                    <MudText Typo="Typo.body2" Class="stats-body">
+                        Round‑by‑round probabilities for each team.
+                    </MudText>
 
                     <div class="stats-table-wrapper">
                         <table class="stat-table">
