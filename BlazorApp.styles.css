@@ -119,6 +119,7 @@ ul[b-zbx9xu7k6e] {
 
 .wrong-pick[b-zbx9xu7k6e] {
     text-decoration: line-through;
+    color: grey;
     opacity: 0.8;
 }
 
