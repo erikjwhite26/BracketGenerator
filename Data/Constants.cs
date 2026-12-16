@@ -18,8 +18,8 @@ public class Constants
     public const string STATS_538_W = "FiveThirtyEightStatsW";
     public const string STATS_HISTORIC = "HistoricStats";
     public const string STATS_HISTORIC_W = "HistoricStatsW";
-    public const string STATS_AI_FILE_MEN = "data/mens_teams.json";
-    public const string STATS_AI_FILE_WOMEN = "data/womens_teams.json";
+    public const string STATS_AI_FILE_MEN = "mens_teams.json";
+    public const string STATS_AI_FILE_WOMEN = "womens_teams.json";
     public const string URL_MENS = "mens";
     public const string URL_WOMENS = "womens";
 }
