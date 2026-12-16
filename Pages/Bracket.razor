@@ -18,7 +18,7 @@
 		<div class="loading-card">
 			<div class="basketball-loader" aria-hidden="true">
 			<div class="ball">
-				<img src="/images/basketball.png" alt="Bouncing basketball" />
+				<img src="/basketball.png" alt="Bouncing basketball" />
 			</div>
 			<div class="shadow"></div>
 			</div>
@@ -180,14 +180,41 @@ else
 							</MudItem>
 						} else
 						{
-							<MudItem xs="12">
-								<MudButton Color="Color.Primary"
-										Variant="Variant.Filled"
-										StartIcon="@Icons.Material.Filled.Add"
-										@onclick="() => LoadBracket((TourneyGroup?)null)">
-									New Bracket
-								</MudButton>
-							</MudItem>
+							<AuthorizeView>
+								<Authorized>
+									<MudItem xs="12">
+										<MudButton Color="Color.Primary"
+												Variant="Variant.Filled"
+												Size="Size.Large" 
+												FullWidth="true"
+												StartIcon="@Icons.Material.Filled.Add"
+												@onclick="() => LoadBracket((TourneyGroup?)null)">
+											New Bracket
+										</MudButton>
+									</MudItem>
+								</Authorized>
+
+								<NotAuthorized>
+									<MudItem xs="6">
+										<MudButton Variant="Variant.Filled"
+													Color="Color.Primary"
+													Size="Size.Large" 
+													FullWidth="true"
+													OnClick="Login">
+											Login
+										</MudButton>
+									</MudItem>
+									<MudItem xs="6">
+										<MudButton Variant="Variant.Filled"
+													Color="Color.Warning"
+													Size="Size.Large" 
+													FullWidth="true"
+													OnClick="Register">
+											Register
+										</MudButton>
+									</MudItem>
+								</NotAuthorized>
+							</AuthorizeView>
 						}
 					</MudGrid>
 				</MudPaper>
@@ -251,6 +278,8 @@ else
 	private bool CanEditBracket;
 	private double ChaosLevel { get; set; } = 0.3;
 	private bool ShowChaos = false;
+    private void Login() => Nav.NavigateTo("./login");
+    private void Register() => Nav.NavigateTo("./register");
 
 	private void GetChaosClass()
 	{
