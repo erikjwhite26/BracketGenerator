@@ -37,9 +37,12 @@ export function initFirebase() {
 window.db = db;
 
 // Define a function to add a new user to the Firestore database
-window.addBracket = async (bracket, tourneyGroup) => {
+window.addBracket = async (bracket, champion, tourneyGroup) => {
   try {
-    const docRef = await setDoc(doc(db, "officialBrackets/" + bracket), tourneyGroup);
+    const docRef = await setDoc(doc(db, "officialBrackets/" + bracket), {
+        "Champion": champion,
+        "Bracket": tourneyGroup
+    });
   } catch (e) {
     console.error("Error adding bracket: ", e);
   }
@@ -48,6 +51,18 @@ window.addBracket = async (bracket, tourneyGroup) => {
 window.addUserBracket = async (bracketId, bracketName, champion, bracket) => {
     try {
         const docRef = await setDoc(doc(db, "userBrackets", auth.currentUser.uid, "id", bracketId, "brackets", bracketName), {
+            "Id": bracketName,
+            "Champion": champion,
+            "Bracket": bracket
+        });
+    }catch(e){
+        console.error("Error adding user bracket: ", e);
+    }
+}
+
+window.updateUserBracket = async (userId, bracketId, bracketName, champion, bracket) => {
+    try {
+        const docRef = await setDoc(doc(db, "userBrackets", userId, "id", bracketId, "brackets", bracketName), {
             "Id": bracketName,
             "Champion": champion,
             "Bracket": bracket
@@ -241,8 +256,9 @@ window.retrieveBrackets = async (id, tourneyGroup) => {
     const tourneySnapshot = await getDoc(doc(db, "officialBrackets/" + id));
     if(tourneySnapshot.exists()){
         tourneyGroup.id = id;
-        for(const key in tourneySnapshot.data()){
-            var matchups = tourneySnapshot.data()[key];
+        tourneyGroup.Champion = tourneySnapshot.data().Champion;
+        for(const key in tourneySnapshot.data().Bracket){
+            var matchups = tourneySnapshot.data().Bracket[key];
             tourneyGroup.regionalMatchupGroups.push({
                 id: parseInt(key),
                 regionalMatchupDetails: {
@@ -291,3 +307,9 @@ window.retrieveBrackets = async (id, tourneyGroup) => {
     }
     return null;
 }
+
+window.getBracketPermissions = async () => {
+    const docRef = doc(db, "appSettings", "permissions");
+    const snap = await getDoc(docRef);
+    return snap.exists() ? snap.data() : {};
+};
