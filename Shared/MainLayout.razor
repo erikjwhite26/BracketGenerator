@@ -1,18 +1,16 @@
 ﻿@inherits LayoutComponentBase
 <PageTitle>March Madness</PageTitle>
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            Bracketology
-        </div>
-
-        <article class="content px-4">
+<MudLayout Class="main-layout">
+    <NavMenu/>
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-3">
             @Body
-        </article>
-    </main>
-</div>
+        </MudContainer>
+    </MudMainContent>
+    <footer class="app-footer">
+        <MudText Typo="Typo.caption" Align="Align.Center">
+            © @DateTime.Now.Year Bracketology
+        </MudText>
+    </footer>
+</MudLayout>

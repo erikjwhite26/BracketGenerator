@@ -13,6 +13,6 @@ public class StatDetails
         this.Stats = Stats;
     }
 
-    public string Id {get;set;}
-    public List<StatProbability> Stats {get;set;}
+    public string Id {get;set;} = string.Empty;
+    public List<StatProbability> Stats {get;set;} = [];
 }

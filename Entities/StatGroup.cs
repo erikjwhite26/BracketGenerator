@@ -7,6 +7,6 @@ public class StatGroup{
         this.StatDetails = StatDetails;
     }
     
-    public string Id {get;set;}
-    public List<StatDetails> StatDetails {get;set;}
+    public string Id {get;set;} = string.Empty;
+    public List<StatDetails> StatDetails {get;set;} = [];
 }

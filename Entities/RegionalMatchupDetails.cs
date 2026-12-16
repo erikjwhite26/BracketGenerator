@@ -30,7 +30,7 @@ public class RegionalMatchupDetails
     };
 
     [FirestoreProperty("RegionalClass")]
-    public string RegionalClass {get;set;}
+    public string RegionalClass {get;set;} = string.Empty;
 	[FirestoreProperty("RegionalMatchups")]
-    public List<MatchupGroup> RegionalMatchups {get;set;}
+    public List<MatchupGroup> RegionalMatchups {get;set;} = [];
 }

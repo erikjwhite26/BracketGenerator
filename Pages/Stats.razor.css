@@ -7,11 +7,29 @@ table {
     margin-bottom: 20px;
 }
 
+.stats-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
 .stat-table {
-    background-color: #fff;
-    margin-top: 10px;
-    position: relative;
-    z-index: 0;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.stat-table th,
+.stat-table td {
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px;
+    min-width: 60px;
+}
+
+.stat-table th {
+    background-color: rgba(255,255,255,0.12);
 }
 
 thead td {
@@ -25,26 +43,26 @@ th, td {
 }
 
 .highlight-cell {
-    background-color: gold;
+    background-color: rgba(255,215,0,0.6);
 }
 
 th:hover {
-    background-color: #ffa;
+    background-color: rgba(0,188,212,0.35);
 }
 
 body:not(.nohover) tr:hover {
-    background-color: #ffa;
+    background-color: rgba(0,188,212,0.35);
 }
 
 td:hover {
-    background-color: #aafffc;
+    background-color: rgba(255,215,0,0.6);
 }
 
 td:hover::before,
 th:hover::before {
     content: "";
     position: absolute;
-    background-color: #ffa;
+    background-color: rgba(0,188,212,0.35);
     left: -5000px;
     top: 0;
     height: 100%;
@@ -56,7 +74,7 @@ td:hover::after,
 th:hover::after {
     content: "";
     position: absolute;
-    background-color: #ffa;
+    background-color: rgba(0,188,212,0.35);
     left: 0;
     top: -5000px;
     height: 10000px;
@@ -74,4 +92,21 @@ table tbody tr th:first-child {
         overflow: scroll;
         overflow-y: hidden;
     }
+}
+
+.stat-input {
+    width: 80px;          /* adjust to fit your bracket spacing */
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    font-size: 0.85rem;
+    font-family: inherit;
+    display: inline-block;
+}
+
+/* Optional: subtle focus indicator */
+.stat-input:focus {
+    border-bottom: 1px solid #1976d2;
 }

@@ -2,94 +2,98 @@
 
 <PageTitle>About</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Large" Class="mt-6 mb-10">
+<MudContainer MaxWidth="MaxWidth.False" Class="page-container">
 
-    <MudText Typo="Typo.h3" Class="mb-2">
-        About This Site
-    </MudText>
+    <!-- Title Card -->    
+    <MudContainer MaxWidth="MaxWidth.Large" Class="title-container">
+        <MudCard Elevation="0">
+            <MudCardContent>
+                <MudText Typo="Typo.h3" Class="page-title">
+                    What Powers Your Bracket?
+                </MudText>
 
-    <MudText Typo="Typo.subtitle1" Class="mb-6">
-        A new way to fill out brackets — fast, fun, and powered by real data.
-    </MudText>
+                <MudText Typo="Typo.subtitle1" Class="page-subtitle">
+                A smarter, faster, data‑driven way to build your March Madness brackets.
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+    </MudContainer>
 
-    <MudGrid GutterSize="3">
+    <!-- Card Grid -->
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudGrid>
 
-        <!-- Bracket Card -->
-        <MudItem xs="12" md="6">
-            <MudCard Elevation="3" Class="pa-4 d-flex flex-column h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px;">
-                <MudCardContent>
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5">The Bracket</MudText>
-                    </MudStack>
+            <!-- Bracket -->
+            <MudItem xs="12" md="6">
+                <MudCard Elevation="6" Class="pa-4">
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Size="Size.Large" Class="about-icon mens-icon" />
+                            <MudText Typo="Typo.h5">The Bracket Builder</MudText>
+                        </div>
 
-                    <MudList T="string"> Dense="true">
-                        <MudListItem>- The bracket uses the official 2026 tournament selections.</MudListItem>
-                        <MudListItem>- Click on the team you think will win each matchup.</MudListItem>
-                        <MudListItem>- Once complete, your chosen champion appears automatically.</MudListItem>
-                    </MudList>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+                        <MudText Typo="Typo.body2">
+                            Your bracket is built using the official tournament field.  
+                            Pick winners round‑by‑round, watch your champion emerge automatically, and track your score as the madness unfolds.
+                        </MudText>
 
-        <!-- Stats Card -->
-        <MudItem xs="12" md="6">
-            <MudCard Elevation="3" Class="pa-4 d-flex flex-column h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px;">
-                <MudCardContent>
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.ShowChart" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5">Stats</MudText>
-                    </MudStack>
+                        <MudList T="string" Dense="true">
+                            <MudListItem>Official 2026 tournament teams and seeds</MudListItem>
+                            <MudListItem>Interactive matchup selection</MudListItem>
+                            <MudListItem>Champion auto‑calculated as you progress</MudListItem>
+                        </MudList>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
 
-                    <MudList T="string" Dense="true">
-                        <MudListItem>- <b>Mathematical:</b> Team 2 seed ÷ (Team 1 seed + Team 2 seed).</MudListItem>
-                        <MudListItem>- <b>Historical:</b> Based on real seed‑vs‑seed outcomes from past tournaments.</MudListItem>
-                        <MudListItem>- <b>538 Odds:</b> Uses round‑by‑round probabilities from FiveThirtyEight.</MudListItem>
-                        <MudListItem>- <b>Coin Flip:</b> Always returns 0.5.</MudListItem>
-                        <MudListItem>- <b>Random:</b> Generates a random decimal between 0 and 1.</MudListItem>
-                    </MudList>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+            <!-- Leaderboard -->
+            <MudItem xs="12" md="6">
+                <MudCard Elevation="6" Class="pa-4">
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.Leaderboard" Size="Size.Large" Class="about-icon auto-icon" />
+                            <MudText Typo="Typo.h5">Leaderboard</MudText>
+                        </div>
 
-        <!-- Auto-Fill Card -->
-        <MudItem xs="12" md="6">
-            <MudCard Elevation="3" Class="pa-4 d-flex flex-column h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px;">
-                <MudCardContent>
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5">Auto‑Fill</MudText>
-                    </MudStack>
+                        <MudText Typo="Typo.body2">
+                            Where does your bracket stand with the leaders?
+                            See where you stack up against the competition and track your bracket to the top!
+                        </MudText>
 
-                    <MudList T="string" Dense="true">
-                        <MudListItem>- Compares the selected stat equation result to a random decimal.</MudListItem>
-                        <MudListItem>- If the stat result ≥ random value, Team 1 wins; otherwise Team 2 wins.</MudListItem>
-                    </MudList>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+                        <MudList T="string" Dense="true">
+                            <MudListItem>See the complete list of brackets in the competition</MudListItem>
+                            <MudListItem>Real-time calculated points and pick percentage</MudListItem>
+                            <MudListItem>Curious on a bracket? Click it to see the picks</MudListItem>
+                        </MudList>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
 
-        <!-- Clear Card -->
-        <MudItem xs="12" md="6">
-            <MudCard Elevation="3" Class="pa-4 d-flex flex-column h-100"
-                     Style="background-color: rgba(255,255,255,0.85); backdrop-filter: blur(4px); border-radius: 12px;">
-                <MudCardContent>
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                        <MudIcon Icon="@Icons.Material.Filled.DeleteSweep" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5">Clear</MudText>
-                    </MudStack>
+            <!-- Stats -->
+            <MudItem xs="12" md="6">
+                <MudCard Elevation="6" Class="pa-4">
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.ShowChart" Size="Size.Large" Class="about-icon stats-icon" />
+                            <MudText Typo="Typo.h5">Stats Engine</MudText>
+                        </div>
 
-                    <MudList T="string" Dense="true">
-                        <MudListItem>- Removes all current selections from the bracket.</MudListItem>
-                        <MudListItem>- A quick way to start fresh.</MudListItem>
-                    </MudList>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+                        <MudText Typo="Typo.body2">
+                            Every matchup can be analyzed using multiple stat modes.  
+                            Whether you trust AI, math, history, or chaos, the engine gives you a way to explore every angle.
+                        </MudText>
 
-    </MudGrid>
-
+                        <MudList T="string" Dense="true">
+                            <MudListItem><b>AI:</b> Machine Learning trained on team efficiency</MudListItem>
+                            <MudListItem><b>Mathematical:</b> Seed‑based probability formula</MudListItem>
+                            <MudListItem><b>Historical:</b> Real seed‑vs‑seed outcomes</MudListItem>
+                            <MudListItem><b>538 Odds:</b> Round‑by‑round win probabilities</MudListItem>
+                            <MudListItem><b>Coin Flip:</b> Pure 50/50 randomness</MudListItem>
+                            <MudListItem><b>Random:</b> Chaos mode — unpredictable and fun</MudListItem>
+                        </MudList>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
 </MudContainer>

@@ -14,5 +14,5 @@ public class Team
     [FirestoreProperty("Seed")]
 	public int? Seed { get; set; }
 	[FirestoreProperty("Name")]
-	public string? Name { get; set; }
+	public string Name { get; set; } = string.Empty;
 }

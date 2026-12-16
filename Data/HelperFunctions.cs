@@ -129,13 +129,14 @@ public class HelperFunctions()
         return "Something went wrong. Please try again.";
     }
 
-    public static int GetBracketPoints(List<RegionalMatchupGroup> officialBracket, TourneyGroup bracket)
+    public static (int,int) GetBracketPoints(TourneyGroup officialBracket, TourneyGroup bracket)
 	{
 		int correct = 0;
+        int picks = 0;
 
 		foreach (var region in bracket.RegionalMatchupGroups)
 		{
-			var officialRegion = officialBracket.FirstOrDefault(r => r.Id == region.Id);
+			var officialRegion = officialBracket.RegionalMatchupGroups.FirstOrDefault(r => r.Id == region.Id);
 			if (officialRegion == null) continue;
 
 			foreach (var matchup in region.RegionalMatchupDetails.RegionalMatchups)
@@ -159,6 +160,7 @@ public class HelperFunctions()
 					userWinner1.Equals(officialWinner1, StringComparison.OrdinalIgnoreCase))
 				{
 					correct+=100*(matchup.Matchup.Round - 1);
+                    picks++;
 				}
 
 				// Skip if official winner is missing
@@ -173,9 +175,182 @@ public class HelperFunctions()
 					userWinner2.Equals(officialWinner2, StringComparison.OrdinalIgnoreCase))
 				{
 					correct+=100*(matchup.Matchup.Round - 1);
+                    picks++;
 				}
 			}
 		}
-		return correct;
+        if(!string.IsNullOrWhiteSpace(bracket.Champion) && bracket.Champion.Equals(officialBracket.Champion, StringComparison.OrdinalIgnoreCase)){
+            correct+=1000;
+            picks++;
+        }
+
+		return (correct, picks);
 	}
+
+    public static (int,int) GetPossiblePoints(TourneyGroup officialBracket)
+    {
+        int total = 0;
+        int picks = 0;
+
+        foreach (var region in officialBracket.RegionalMatchupGroups)
+        {
+            foreach (var matchup in region.RegionalMatchupDetails.RegionalMatchups)
+            {
+                // Skip Round 1 (no points awarded)
+                if (matchup.Matchup.Round == 1)
+                    continue;
+
+                // Official winners determine whether points are still possible
+                var officialWinner1 = matchup.Matchup.Team1.Name;
+                var officialWinner2 = matchup.Matchup.Team2.Name;
+
+                // If neither team has a winner populated, this matchup is still undecided → no possible points yet
+                if (string.IsNullOrWhiteSpace(officialWinner1) &&
+                    string.IsNullOrWhiteSpace(officialWinner2))
+                {
+                    continue;
+                }
+
+                // Each matchup has 2 possible picks (Team1 and Team2)
+                int roundPoints = 100 * (matchup.Matchup.Round - 1);
+
+                // Count possible points only for teams that have official winners populated
+                if (!string.IsNullOrWhiteSpace(officialWinner1)){
+                    total += roundPoints;
+                    picks++;
+                }
+
+                if (!string.IsNullOrWhiteSpace(officialWinner2)){
+                    total += roundPoints;
+                    picks++;
+                }
+            }
+        }
+
+        // Champion: only count if champion is known
+        if (!string.IsNullOrWhiteSpace(officialBracket.Champion))
+        {
+            total += 1000;
+            picks++;
+        }
+
+        return (total, picks);
+    }
+
+    public static void SyncTeamNamesAcrossBrackets(List<TourneyGroup> userBrackets, TourneyGroup officialBracket)
+    {
+        if (userBrackets == null || officialBracket == null)
+            return;
+
+        // 1. Extract all official team names
+        var officialNames = officialBracket.RegionalMatchupGroups
+            .SelectMany(r => r.RegionalMatchupDetails.RegionalMatchups)
+            .SelectMany(m => new[] { m.Matchup.Team1.Name, m.Matchup.Team2.Name })
+            .Where(n => !string.IsNullOrWhiteSpace(n))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        // 2. Build a global name map (old → new)
+        var nameMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var bracket in userBrackets)
+        {
+            var userNames = bracket.RegionalMatchupGroups
+                .SelectMany(r => r.RegionalMatchupDetails.RegionalMatchups)
+                .SelectMany(m => new[] { m.Matchup.Team1.Name, m.Matchup.Team2.Name })
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            foreach (var userName in userNames)
+            {
+                if (string.IsNullOrWhiteSpace(userName) || nameMap.ContainsKey(userName))
+                    continue;
+
+                // 1. Exact match → skip
+                if (officialNames.Contains(userName, StringComparer.OrdinalIgnoreCase))
+                    continue;
+
+                // 2. Play-in match: "Arizona St/Nevada" → "Nevada"
+                var parts = userName.Split('/', StringSplitOptions.RemoveEmptyEntries);
+                foreach (var part in parts)
+                {
+                    var trimmed = part.Trim();
+                    if (officialNames.Contains(trimmed, StringComparer.OrdinalIgnoreCase))
+                    {
+                        nameMap[userName] = trimmed;
+                        break;
+                    }
+                }
+
+                if (nameMap.ContainsKey(userName))
+                    continue;
+
+                // 3. Fuzzy match for misspellings
+                var bestMatch = officialNames
+                    .Select(o => new { Name = o, Distance = LevenshteinDistance(userName, o) })
+                    .OrderBy(x => x.Distance)
+                    .FirstOrDefault();
+
+                if (bestMatch != null && bestMatch.Distance <= 3 && !string.IsNullOrWhiteSpace(bestMatch.Name))
+                {
+                    nameMap[userName] = bestMatch.Name;
+                }
+            }
+        }
+
+        // 3. Apply updates to every bracket
+        foreach (var bracket in userBrackets)
+        {
+            foreach (var group in bracket.RegionalMatchupGroups)
+            {
+                foreach (var matchup in group.RegionalMatchupDetails.RegionalMatchups)
+                {
+                    if (!string.IsNullOrWhiteSpace(matchup.Matchup.Team1.Name) && nameMap.TryGetValue(matchup.Matchup.Team1.Name, out var newName1))
+                        matchup.Matchup.Team1.Name = newName1;
+
+                    if (!string.IsNullOrWhiteSpace(matchup.Matchup.Team2.Name) && nameMap.TryGetValue(matchup.Matchup.Team2.Name, out var newName2))
+                        matchup.Matchup.Team2.Name = newName2;
+                }
+            }
+
+            // 4. Update Champion if needed
+            if (!string.IsNullOrWhiteSpace(bracket.Champion) &&
+                nameMap.TryGetValue(bracket.Champion, out var newChampion))
+            {
+                bracket.Champion = newChampion;
+            }
+        }
+    }
+
+    // Basic Levenshtein distance for fuzzy matching
+    private static int LevenshteinDistance(string a, string b)
+    {
+        if (string.IsNullOrEmpty(a)) return b.Length;
+        if (string.IsNullOrEmpty(b)) return a.Length;
+
+        var d = new int[a.Length + 1, b.Length + 1];
+
+        for (int i = 0; i <= a.Length; i++)
+            d[i, 0] = i;
+
+        for (int j = 0; j <= b.Length; j++)
+            d[0, j] = j;
+
+        for (int i = 1; i <= a.Length; i++)
+        {
+            for (int j = 1; j <= b.Length; j++)
+            {
+                int cost = (a[i - 1] == b[j - 1]) ? 0 : 1;
+
+                d[i, j] = Math.Min(
+                    Math.Min(
+                        d[i - 1, j] + 1,      // deletion
+                        d[i, j - 1] + 1),     // insertion
+                    d[i - 1, j - 1] + cost); // substitution
+            }
+        }
+
+        return d[a.Length, b.Length];
+    }
 }

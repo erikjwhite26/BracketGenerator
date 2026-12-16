@@ -1,0 +1,682 @@
+[
+  {
+    "teamId": 1112,
+    "name": "Arizona",
+    "seed": 1,
+    "seedCode": "Z01",
+    "netEff": 25.7897,
+    "efgPct": 55.0507,
+    "toPct": 14.5865,
+    "orbPct": 38.0676
+  },
+  {
+    "teamId": 1181,
+    "name": "Duke",
+    "seed": 1,
+    "seedCode": "W01",
+    "netEff": 28.2696,
+    "efgPct": 56.7724,
+    "toPct": 14.9379,
+    "orbPct": 36.5782
+  },
+  {
+    "teamId": 1196,
+    "name": "Florida",
+    "seed": 1,
+    "seedCode": "X01",
+    "netEff": 20.8757,
+    "efgPct": 53.5294,
+    "toPct": 15.4721,
+    "orbPct": 43.2334
+  },
+  {
+    "teamId": 1276,
+    "name": "Michigan",
+    "seed": 1,
+    "seedCode": "Y01",
+    "netEff": 23.8301,
+    "efgPct": 58.0645,
+    "toPct": 15.9808,
+    "orbPct": 34.428
+  },
+  {
+    "teamId": 1163,
+    "name": "UConn",
+    "seed": 2,
+    "seedCode": "W02",
+    "netEff": 18.9314,
+    "efgPct": 55.341,
+    "toPct": 15.3138,
+    "orbPct": 33.7337
+  },
+  {
+    "teamId": 1222,
+    "name": "Houston",
+    "seed": 2,
+    "seedCode": "X02",
+    "netEff": 21.32,
+    "efgPct": 52.0962,
+    "toPct": 11.7861,
+    "orbPct": 34.3575
+  },
+  {
+    "teamId": 1235,
+    "name": "Iowa St",
+    "seed": 2,
+    "seedCode": "Y02",
+    "netEff": 22.1294,
+    "efgPct": 56.4697,
+    "toPct": 14.2038,
+    "orbPct": 33.0443
+  },
+  {
+    "teamId": 1345,
+    "name": "Purdue",
+    "seed": 2,
+    "seedCode": "Z02",
+    "netEff": 17.1259,
+    "efgPct": 57.617,
+    "toPct": 12.8143,
+    "orbPct": 34.9602
+  },
+  {
+    "teamId": 1211,
+    "name": "Gonzaga",
+    "seed": 3,
+    "seedCode": "Z03",
+    "netEff": 27.2733,
+    "efgPct": 56.262,
+    "toPct": 13.2247,
+    "orbPct": 34.1699
+  },
+  {
+    "teamId": 1228,
+    "name": "Illinois",
+    "seed": 3,
+    "seedCode": "X03",
+    "netEff": 20.6141,
+    "efgPct": 55.0655,
+    "toPct": 12.539,
+    "orbPct": 38.3768
+  },
+  {
+    "teamId": 1277,
+    "name": "Michigan St",
+    "seed": 3,
+    "seedCode": "W03",
+    "netEff": 14.9115,
+    "efgPct": 53.6019,
+    "toPct": 15.8349,
+    "orbPct": 37.1102
+  },
+  {
+    "teamId": 1438,
+    "name": "Virginia",
+    "seed": 3,
+    "seedCode": "Y03",
+    "netEff": 18.3857,
+    "efgPct": 54.6161,
+    "toPct": 15.0,
+    "orbPct": 37.0161
+  },
+  {
+    "teamId": 1104,
+    "name": "Alabama",
+    "seed": 4,
+    "seedCode": "Y04",
+    "netEff": 11.3461,
+    "efgPct": 55.3843,
+    "toPct": 12.2944,
+    "orbPct": 29.3429
+  },
+  {
+    "teamId": 1116,
+    "name": "Arkansas",
+    "seed": 4,
+    "seedCode": "Z04",
+    "netEff": 13.0006,
+    "efgPct": 56.4849,
+    "toPct": 11.8196,
+    "orbPct": 30.1692
+  },
+  {
+    "teamId": 1242,
+    "name": "Kansas",
+    "seed": 4,
+    "seedCode": "W04",
+    "netEff": 9.9315,
+    "efgPct": 51.5657,
+    "toPct": 14.7865,
+    "orbPct": 28.0303
+  },
+  {
+    "teamId": 1304,
+    "name": "Nebraska",
+    "seed": 4,
+    "seedCode": "X04",
+    "netEff": 17.4746,
+    "efgPct": 55.4406,
+    "toPct": 13.8187,
+    "orbPct": 25.3036
+  },
+  {
+    "teamId": 1385,
+    "name": "St John's",
+    "seed": 5,
+    "seedCode": "W05",
+    "netEff": 15.4955,
+    "efgPct": 51.0033,
+    "toPct": 13.7927,
+    "orbPct": 33.5437
+  },
+  {
+    "teamId": 1403,
+    "name": "Texas Tech",
+    "seed": 5,
+    "seedCode": "Y05",
+    "netEff": 11.875,
+    "efgPct": 56.1956,
+    "toPct": 14.8146,
+    "orbPct": 32.3031
+  },
+  {
+    "teamId": 1435,
+    "name": "Vanderbilt",
+    "seed": 5,
+    "seedCode": "X05",
+    "netEff": 16.2024,
+    "efgPct": 55.2758,
+    "toPct": 12.2095,
+    "orbPct": 28.9225
+  },
+  {
+    "teamId": 1458,
+    "name": "Wisconsin",
+    "seed": 5,
+    "seedCode": "Z05",
+    "netEff": 9.2197,
+    "efgPct": 54.4634,
+    "toPct": 11.9609,
+    "orbPct": 27.2894
+  },
+  {
+    "teamId": 1140,
+    "name": "BYU",
+    "seed": 6,
+    "seedCode": "Z06",
+    "netEff": 11.461,
+    "efgPct": 54.6528,
+    "toPct": 14.5444,
+    "orbPct": 32.5137
+  },
+  {
+    "teamId": 1257,
+    "name": "Louisville",
+    "seed": 6,
+    "seedCode": "W06",
+    "netEff": 16.7117,
+    "efgPct": 56.47,
+    "toPct": 15.7522,
+    "orbPct": 31.6492
+  },
+  {
+    "teamId": 1314,
+    "name": "North Carolina",
+    "seed": 6,
+    "seedCode": "X06",
+    "netEff": 12.4307,
+    "efgPct": 54.5646,
+    "toPct": 13.5509,
+    "orbPct": 29.1837
+  },
+  {
+    "teamId": 1397,
+    "name": "Tennessee",
+    "seed": 6,
+    "seedCode": "Y06",
+    "netEff": 15.4874,
+    "efgPct": 51.5617,
+    "toPct": 16.0669,
+    "orbPct": 44.6948
+  },
+  {
+    "teamId": 1246,
+    "name": "Kentucky",
+    "seed": 7,
+    "seedCode": "Y07",
+    "netEff": 9.9226,
+    "efgPct": 53.1113,
+    "toPct": 14.0053,
+    "orbPct": 32.4771
+  },
+  {
+    "teamId": 1274,
+    "name": "Miami",
+    "seed": 7,
+    "seedCode": "Z07",
+    "netEff": 13.4469,
+    "efgPct": 55.6203,
+    "toPct": 15.2994,
+    "orbPct": 34.2079
+  },
+  {
+    "teamId": 1388,
+    "name": "St Mary's",
+    "seed": 7,
+    "seedCode": "X07",
+    "netEff": 20.3153,
+    "efgPct": 52.9445,
+    "toPct": 15.4849,
+    "orbPct": 36.4807
+  },
+  {
+    "teamId": 1417,
+    "name": "UCLA",
+    "seed": 7,
+    "seedCode": "W07",
+    "netEff": 9.9206,
+    "efgPct": 53.9315,
+    "toPct": 12.3058,
+    "orbPct": 28.9181
+  },
+  {
+    "teamId": 1155,
+    "name": "Clemson",
+    "seed": 8,
+    "seedCode": "X08",
+    "netEff": 10.4872,
+    "efgPct": 52.6495,
+    "toPct": 13.0111,
+    "orbPct": 26.393
+  },
+  {
+    "teamId": 1208,
+    "name": "Georgia",
+    "seed": 8,
+    "seedCode": "Y08",
+    "netEff": 12.8424,
+    "efgPct": 54.6018,
+    "toPct": 13.494,
+    "orbPct": 32.8717
+  },
+  {
+    "teamId": 1326,
+    "name": "Ohio State",
+    "seed": 8,
+    "seedCode": "W08",
+    "netEff": 9.9525,
+    "efgPct": 56.5135,
+    "toPct": 14.2349,
+    "orbPct": 27.8965
+  },
+  {
+    "teamId": 1437,
+    "name": "Villanova",
+    "seed": 8,
+    "seedCode": "Z08",
+    "netEff": 9.138,
+    "efgPct": 53.7134,
+    "toPct": 13.4762,
+    "orbPct": 30.0498
+  },
+  {
+    "teamId": 1234,
+    "name": "Iowa",
+    "seed": 9,
+    "seedCode": "X09",
+    "netEff": 14.7071,
+    "efgPct": 56.556,
+    "toPct": 14.0887,
+    "orbPct": 28.234
+  },
+  {
+    "teamId": 1387,
+    "name": "Saint Louis",
+    "seed": 9,
+    "seedCode": "Y09",
+    "netEff": 20.9909,
+    "efgPct": 59.7478,
+    "toPct": 16.8484,
+    "orbPct": 29.342
+  },
+  {
+    "teamId": 1395,
+    "name": "TCU",
+    "seed": 9,
+    "seedCode": "W09",
+    "netEff": 8.2337,
+    "efgPct": 50.9,
+    "toPct": 14.4264,
+    "orbPct": 32.255
+  },
+  {
+    "teamId": 1429,
+    "name": "Utah St",
+    "seed": 9,
+    "seedCode": "Z09",
+    "netEff": 15.3231,
+    "efgPct": 56.6215,
+    "toPct": 14.4691,
+    "orbPct": 31.102
+  },
+  {
+    "teamId": 1281,
+    "name": "Missouri",
+    "seed": 10,
+    "seedCode": "Z10",
+    "netEff": 5.0792,
+    "efgPct": 55.3483,
+    "toPct": 16.5881,
+    "orbPct": 32.7253
+  },
+  {
+    "teamId": 1365,
+    "name": "Santa Clara",
+    "seed": 10,
+    "seedCode": "Y10",
+    "netEff": 11.0257,
+    "efgPct": 54.6222,
+    "toPct": 14.4021,
+    "orbPct": 35.0
+  },
+  {
+    "teamId": 1401,
+    "name": "Texas A&M",
+    "seed": 10,
+    "seedCode": "X10",
+    "netEff": 8.3415,
+    "efgPct": 54.1889,
+    "toPct": 13.7722,
+    "orbPct": 29.8182
+  },
+  {
+    "teamId": 1416,
+    "name": "UCF",
+    "seed": 10,
+    "seedCode": "W10",
+    "netEff": 2.8205,
+    "efgPct": 52.826,
+    "toPct": 14.9906,
+    "orbPct": 32.659
+  },
+  {
+    "teamId": 1275,
+    "name": "Miami OH",
+    "seed": 11,
+    "seedCode": "Y11a",
+    "netEff": 15.3058,
+    "efgPct": 59.1603,
+    "toPct": 13.5784,
+    "orbPct": 23.0207
+  },
+  {
+    "teamId": 1301,
+    "name": "NC State",
+    "seed": 11,
+    "seedCode": "Z11a",
+    "netEff": 9.5573,
+    "efgPct": 55.334,
+    "toPct": 12.631,
+    "orbPct": 26.9231
+  },
+  {
+    "teamId": 1374,
+    "name": "SMU",
+    "seed": 11,
+    "seedCode": "Y11b",
+    "netEff": 10.7449,
+    "efgPct": 55.746,
+    "toPct": 14.9069,
+    "orbPct": 32.7869
+  },
+  {
+    "teamId": 1378,
+    "name": "South Florida",
+    "seed": 11,
+    "seedCode": "W11",
+    "netEff": 13.1559,
+    "efgPct": 50.9035,
+    "toPct": 14.1935,
+    "orbPct": 35.7839
+  },
+  {
+    "teamId": 1400,
+    "name": "Texas",
+    "seed": 11,
+    "seedCode": "Z11b",
+    "netEff": 8.7485,
+    "efgPct": 54.2202,
+    "toPct": 14.5523,
+    "orbPct": 34.2612
+  },
+  {
+    "teamId": 1433,
+    "name": "VCU",
+    "seed": 11,
+    "seedCode": "X11",
+    "netEff": 14.6472,
+    "efgPct": 54.078,
+    "toPct": 14.3934,
+    "orbPct": 31.2324
+  },
+  {
+    "teamId": 1103,
+    "name": "Akron",
+    "seed": 12,
+    "seedCode": "Y12",
+    "netEff": 17.2455,
+    "efgPct": 58.4623,
+    "toPct": 14.5859,
+    "orbPct": 32.6574
+  },
+  {
+    "teamId": 1219,
+    "name": "High Point",
+    "seed": 12,
+    "seedCode": "Z12",
+    "netEff": 19.1625,
+    "efgPct": 54.718,
+    "toPct": 12.4246,
+    "orbPct": 30.668
+  },
+  {
+    "teamId": 1270,
+    "name": "McNeese",
+    "seed": 12,
+    "seedCode": "X12",
+    "netEff": 14.2175,
+    "efgPct": 50.9573,
+    "toPct": 13.2452,
+    "orbPct": 33.5729
+  },
+  {
+    "teamId": 1320,
+    "name": "Northern Iowa",
+    "seed": 12,
+    "seedCode": "W12",
+    "netEff": 11.1773,
+    "efgPct": 54.1667,
+    "toPct": 13.7189,
+    "orbPct": 19.7959
+  },
+  {
+    "teamId": 1465,
+    "name": "CA Baptist",
+    "seed": 13,
+    "seedCode": "W13",
+    "netEff": 8.6847,
+    "efgPct": 48.5948,
+    "toPct": 16.6387,
+    "orbPct": 36.0476
+  },
+  {
+    "teamId": 1218,
+    "name": "Hawaii",
+    "seed": 13,
+    "seedCode": "Z13",
+    "netEff": 11.3606,
+    "efgPct": 51.9759,
+    "toPct": 17.912,
+    "orbPct": 29.118
+  },
+  {
+    "teamId": 1220,
+    "name": "Hofstra",
+    "seed": 13,
+    "seedCode": "Y13",
+    "netEff": 11.4571,
+    "efgPct": 51.4722,
+    "toPct": 14.4177,
+    "orbPct": 33.6016
+  },
+  {
+    "teamId": 1407,
+    "name": "Troy",
+    "seed": 13,
+    "seedCode": "X13",
+    "netEff": 5.3131,
+    "efgPct": 51.8827,
+    "toPct": 15.952,
+    "orbPct": 32.9615
+  },
+  {
+    "teamId": 1244,
+    "name": "Kennesaw St",
+    "seed": 14,
+    "seedCode": "Z14",
+    "netEff": 3.9917,
+    "efgPct": 50.7192,
+    "toPct": 15.996,
+    "orbPct": 33.5878
+  },
+  {
+    "teamId": 1295,
+    "name": "North Dakota St",
+    "seed": 14,
+    "seedCode": "W14",
+    "netEff": 11.0804,
+    "efgPct": 53.3596,
+    "toPct": 14.7221,
+    "orbPct": 31.9802
+  },
+  {
+    "teamId": 1335,
+    "name": "Penn",
+    "seed": 14,
+    "seedCode": "X14",
+    "netEff": 2.1068,
+    "efgPct": 50.3295,
+    "toPct": 14.6069,
+    "orbPct": 28.6624
+  },
+  {
+    "teamId": 1460,
+    "name": "Wright St",
+    "seed": 14,
+    "seedCode": "Y14",
+    "netEff": 6.466,
+    "efgPct": 54.4212,
+    "toPct": 15.3623,
+    "orbPct": 31.1563
+  },
+  {
+    "teamId": 1202,
+    "name": "Furman",
+    "seed": 15,
+    "seedCode": "W15",
+    "netEff": 4.061,
+    "efgPct": 54.793,
+    "toPct": 16.6678,
+    "orbPct": 29.4702
+  },
+  {
+    "teamId": 1225,
+    "name": "Idaho",
+    "seed": 15,
+    "seedCode": "X15",
+    "netEff": 3.4436,
+    "efgPct": 51.8957,
+    "toPct": 14.1478,
+    "orbPct": 25.5172
+  },
+  {
+    "teamId": 1474,
+    "name": "Queens",
+    "seed": 15,
+    "seedCode": "Z15",
+    "netEff": 3.1407,
+    "efgPct": 56.5948,
+    "toPct": 14.1847,
+    "orbPct": 28.5572
+  },
+  {
+    "teamId": 1398,
+    "name": "Tennessee St",
+    "seed": 15,
+    "seedCode": "Y15",
+    "netEff": 5.3864,
+    "efgPct": 50.1111,
+    "toPct": 15.3375,
+    "orbPct": 32.3222
+  },
+  {
+    "teamId": 1224,
+    "name": "Howard",
+    "seed": 16,
+    "seedCode": "Y16a",
+    "netEff": 11.074,
+    "efgPct": 50.6161,
+    "toPct": 17.9901,
+    "orbPct": 33.3722
+  },
+  {
+    "teamId": 1254,
+    "name": "Long Island",
+    "seed": 16,
+    "seedCode": "Z16",
+    "netEff": 6.142,
+    "efgPct": 53.2973,
+    "toPct": 18.1612,
+    "orbPct": 33.6576
+  },
+  {
+    "teamId": 1250,
+    "name": "Lehigh",
+    "seed": 16,
+    "seedCode": "X16a",
+    "netEff": -3.383,
+    "efgPct": 53.2847,
+    "toPct": 16.6429,
+    "orbPct": 20.8111
+  },
+  {
+    "teamId": 1341,
+    "name": "Prairie View",
+    "seed": 16,
+    "seedCode": "X16b",
+    "netEff": -4.4324,
+    "efgPct": 47.8758,
+    "toPct": 14.8269,
+    "orbPct": 24.3665
+  },
+  {
+    "teamId": 1373,
+    "name": "Sienna",
+    "seed": 16,
+    "seedCode": "W16",
+    "netEff": 7.2557,
+    "efgPct": 50.5579,
+    "toPct": 14.8205,
+    "orbPct": 30.3371
+  },
+  {
+    "teamId": 1420,
+    "name": "UMBC",
+    "seed": 16,
+    "seedCode": "Y16b",
+    "netEff": 11.6777,
+    "efgPct": 53.9279,
+    "toPct": 13.0754,
+    "orbPct": 22.7578
+  }
+]

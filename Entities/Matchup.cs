@@ -25,9 +25,9 @@ public class Matchup
     [FirestoreProperty("Round")]
     public int Round { get; set; }
     [FirestoreProperty("MatchupClass")]
-    public string MatchupClass { get; set; }
+    public string MatchupClass { get; set; } = string.Empty;
     [FirestoreProperty("Team1")]
-    public Team Team1 { get; set; }
+    public Team Team1 { get; set; } = new Team();
     [FirestoreProperty("Team2")]
-    public Team Team2 { get; set; }
+    public Team Team2 { get; set; } = new Team();
 }

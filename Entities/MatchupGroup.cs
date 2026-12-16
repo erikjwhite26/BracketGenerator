@@ -25,5 +25,5 @@ public class MatchupGroup
     [FirestoreProperty("Id")]
     public int Id { get; set; }
     [FirestoreProperty("Matchup")]
-    public Matchup Matchup { get; set; }
+    public Matchup Matchup { get; set; } = new Matchup();
 }

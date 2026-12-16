@@ -1,165 +1,320 @@
 @page "/bracket/{Gender}"
 @using BlazorApp.Data
 @using BlazorApp.Entities
-@using Microsoft.AspNetCore.Authorization
-@using MudBlazor.Charts
+@using System.Net.Http.Json
 
-@inject IJSRuntime JS;
-@inject FirestoreCacheService cache;
-@inject FirebaseAuthStateProvider AuthStateProvider;
-@inject NavigationManager Nav;
+@inject IJSRuntime JS
+@inject FirestoreCacheService cache
+@inject FirebaseAuthStateProvider AuthStateProvider
+@inject NavigationManager Nav
+@inject HttpClient Http
+@inject ISnackbar Snackbar
 
 <PageTitle>Bracket</PageTitle>
 
-@if(IsLoading){
-	<div id="loading-message">
-		<h1>Loading the Madness</h1>
-		<div class="spinner-border" role="status"></div>
-	</div>
-}else{
-<MudGrid class="bracket-page">
-	<MudItem xs="12">
-		<MudGrid>
-			<MudItem xs="12" sm="2">
-				<MudSelect style="background: #ffffff" Variant="Variant.Filled" Label="Stats to Use" @bind-Value="@StatOption" @onchange="StatOptionChanged">
-					<MudSelectItem Value="@("Mathmatical")" />
-					<MudSelectItem Value="@("Historical")" />
-					<MudSelectItem Value="@("538 Odds")" />
-					<MudSelectItem Value="@("Coin Flip")" />
-					<MudSelectItem Value="@("Random")" />
-				</MudSelect>
-			</MudItem>
-            <!-- Bracket Name (Top Right) -->
-            <AuthorizeView>
-                <Authorized>
-                    <MudItem xs="12" sm="3" Class="ml-auto">
-                        <MudTextField @bind-Value="BracketName"
-                                      Label="Bracket Name"
-                                      Variant="Variant.Filled"
-                                      Style="background: #ffffff"
-                                      FullWidth="true" />
-                    </MudItem>
-                </Authorized>
+@if (IsLoading)
+{
+	<div id="loading-screen">
+		<div class="loading-card">
+			<div class="basketball-loader" aria-hidden="true">
+			<div class="ball">
+				<img src="/images/basketball.png" alt="Bouncing basketball" />
+			</div>
+			<div class="shadow"></div>
+			</div>
 
-                <NotAuthorized>
-                    <MudItem xs="12" sm="3" Class="ml-auto">
-                        <MudAlert Severity="Severity.Info" Variant="Variant.Filled">
-                            Login or register to save your bracket.
-                        </MudAlert>
-                    </MudItem>
-                </NotAuthorized>
-            </AuthorizeView>
-		</MudGrid>
-		<MudGrid>
-			<MudItem xs="6" md="1">
-				<MudButton Variant="Variant.Filled" Size="Size.Large" FullWidth="true" @onclick="() => AutoFill()" Color="Color.Primary"><MudText>Auto-Fill</MudText></MudButton>
-			</MudItem>
-			<MudItem xs="6" md="1">
-				<MudButton Variant="Variant.Filled" Size="Size.Large" FullWidth="true" @onclick="() => Clear()" Color="Color.Warning"><MudText>Clear</MudText></MudButton>
-			</MudItem>
-            <!-- Save Button (Right-Aligned) -->
-            <AuthorizeView>
-                <Authorized>
-                    <MudItem xs="12" sm="3" Class="ml-auto">
-                        <MudButton Variant="Variant.Filled"Size="Size.Large" FullWidth="true" @onclick="() => SaveBracket()" Color="Color.Success" 
-							Disabled="@string.IsNullOrWhiteSpace(BracketName)">Save Bracket</MudButton>
-                    </MudItem>
-                </Authorized>
-            </AuthorizeView>
-		</MudGrid>
-		@if (UserBrackets.Any())
-		{
-			<MudPaper Class="pa-2 mt-3" Elevation="1">
-				<MudText Typo="Typo.subtitle2">My Brackets</MudText>
-				<MudChipSet T="TourneyGroup"
-							SelectedValue="@ActiveBracket"
-							SelectedValueChanged="LoadBracket"
-							SelectionMode="SelectionMode.SingleSelection">
-
-					@foreach (var b in UserBrackets)
-					{
-						var points = GetBracketPoints(b);
-
-						<MudChip Value="@b"
-								Color="Color.Primary"
-								Variant="Variant.Filled"
-								Class="bracket-chip">
-
-							<div class="chip-content">
-								<span class="chip-title"><b>@b.Id</b></span>
-								<span>@points.ToString("0") pts</span>
-							</div>
-
-						</MudChip>
-					}
-
-					@if (!MaxEntries)
-					{
-						<MudChip Color="Color.Secondary"
-								Variant="Variant.Outlined"
-								Class="bracket-chip">
-							+ New
-						</MudChip>
-					}
-				</MudChipSet>
-			</MudPaper>
-		}
-	</MudItem>
-	<MudItem xs="12">
-	<div class="bracket-body">
-		<h2 class="champion">Champion: @Champion</h2>
-		<div class="bracket">
-			@foreach(var regionalMatchup in RegionalMatchupGroups)
-			{
-				<div class="region @regionalMatchup.RegionalMatchupDetails.RegionalClass">
-					@foreach(var matchupGroup in regionalMatchup.RegionalMatchupDetails.RegionalMatchups)
-					{
-						<ul class="matchup @matchupGroup.Matchup.MatchupClass">
-							<li 
-								@onclick='(() => Winner(matchupGroup.Matchup,1))'
-								class="team team-top @GetTeamCssClass(regionalMatchup.Id, matchupGroup.Id, matchupGroup.Matchup.Team1.Name, 1)">
-								@matchupGroup.Matchup.Team1.Seed @matchupGroup.Matchup.Team1.Name
-							</li>
-
-							<li 
-								@onclick='(() => Winner(matchupGroup.Matchup,2))'
-								class="team team-bottom @GetTeamCssClass(regionalMatchup.Id, matchupGroup.Id, matchupGroup.Matchup.Team2.Name, 2)">
-								@matchupGroup.Matchup.Team2.Seed @matchupGroup.Matchup.Team2.Name
-							</li>
-						</ul>
-					}
-				</div>
-			}
+			<h1 class="loading-title">Loading Your Bracket</h1>
 		</div>
 	</div>
-	</MudItem>
-</MudGrid>
+}
+else
+{
+	<MudContainer MaxWidth="MaxWidth.ExtraLarge">
+		<!-- Title Card -->    
+		<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="title-container">
+			<MudCard Elevation="0">
+				<MudCardContent>
+					<MudText Typo="Typo.h3" Class="page-title">
+						Build Your Bracket
+					</MudText>
+
+					<MudText Typo="Typo.subtitle1" Class="page-subtitle">
+						Auto-fill with stats, tweak your picks, and save brackets to compete.
+					</MudText>
+				</MudCardContent>
+			</MudCard>
+		</MudContainer>
+
+		<!-- Symmetrical Two-Column Layout -->
+		<MudGrid>
+			<MudItem xs="12" sm="7">
+				<MudPaper Elevation="2" Class="pa-4 mb-4">
+					<MudGrid>
+						<MudItem xs="12" sm="6">
+							<MudSelect Variant="Variant.Filled" Label="Stats to Use" @bind-Value="@StatOption" Class="custom-input" @onselectionchange="() => GetChaosClass()">
+								<MudSelectItem Value="@("AI")" />
+								<MudSelectItem Value="@("Mathmatical")" />
+								<MudSelectItem Value="@("Historical")" />
+								<MudSelectItem Value="@("538 Odds")" />
+								<MudSelectItem Value="@("Coin Flip")" />
+								<MudSelectItem Value="@("Random")" />
+							</MudSelect>
+						</MudItem>
+						@if(ShowChaos)
+						{
+							<MudItem xs="12" sm="6">
+								<div class="d-flex justify-content-between align-center mb-1">
+									<MudText Typo="Typo.subtitle1" Class="fw-bold">
+										Chaos Meter: @GetChaosLabel()
+									</MudText>
+									<MudChip T="string" Color="@GetChaosColor()" Size="Size.Small" Variant="Variant.Filled" Class="ms-auto">
+										@($"{(int)(ChaosLevel * 100)}%")
+									</MudChip>
+								</div>
+
+								<MudSlider T="double"
+										@bind-Value="ChaosLevel"
+										Min="0.0"
+										Max="1.0"
+										Step="0.05"
+										Immediate="true"
+										Color="@GetChaosColor()">
+								</MudSlider>
+
+								<div class="d-flex justify-space-between mb-3" style="font-size: 0.75rem;">
+									<span>Pure Chalk</span>
+									<span>Realistic AI</span>
+									<span>Total Madness</span>
+								</div>
+							</MudItem>
+						}
+						else{
+							<MudItem sm="6"/>
+						}
+						<MudItem xs="6">
+							<MudButton Variant="Variant.Filled" Size="Size.Large" FullWidth="true" @onclick="() => AutoFill()" Color="Color.Primary"><MudText>Auto-Fill</MudText></MudButton>
+						</MudItem>
+						<MudItem xs="6">
+							<MudButton Variant="Variant.Filled" Size="Size.Large" FullWidth="true" @onclick="() => Clear()" Color="Color.Warning"><MudText>Clear</MudText></MudButton>
+						</MudItem>
+					</MudGrid>
+				</MudPaper>
+			</MudItem>
+			<MudItem xs="12" sm="5">
+				<MudPaper Elevation="2" Class="pa-4 mb-4">
+					<MudGrid>
+						<AuthorizeView>
+							<Authorized>
+								<MudItem xs="12" Class="ml-auto">
+									<MudTextField @bind-Value="BracketName"
+												Label="Bracket Name"
+												Variant="Variant.Filled"
+												Style="color: white"
+												FullWidth="true"
+												Class="custom-input" />
+								</MudItem>
+							</Authorized>
+
+							<NotAuthorized>
+								<MudItem xs="12" Class="ml-auto">
+									<MudAlert Severity="Severity.Warning" Variant="Variant.Filled">
+										Login or register to save your bracket.
+									</MudAlert>
+								</MudItem>
+							</NotAuthorized>
+						</AuthorizeView>
+						<AuthorizeView>
+							<Authorized>
+								<MudItem xs="12" Class="ml-auto">
+									<MudButton Variant="Variant.Filled"Size="Size.Large" FullWidth="true" @onclick="() => SaveBracket()" Color="Color.Success" 
+										Disabled="@string.IsNullOrWhiteSpace(BracketName)">Save Bracket</MudButton>
+								</MudItem>
+							</Authorized>
+						</AuthorizeView>
+						@if (UserBrackets.Any())
+						{
+							<MudItem xs="12">
+								<MudGrid>
+									@if (!MaxEntries)
+									{
+										<MudItem xs="10">
+											<MudSelect T="TourneyGroup"
+													Value="@ActiveBracket"
+													Label="My Brackets"
+													Variant="Variant.Filled"
+													Class="custom-input"
+													ValueChanged="LoadBracket"
+													ToStringFunc="@(x => x == null ? "" : $"{x.Id} ({GetBracketPoints(x)} pts)")">
+												@foreach (var b in UserBrackets)
+												{
+													<MudSelectItem Value="@b"/>
+												}
+											</MudSelect>
+										</MudItem>
+										<MudItem xs="2">
+												<MudTooltip Text="New Bracket">
+													<MudIconButton Icon="@Icons.Material.Filled.Add"
+																Color="Color.Primary"
+																Variant="Variant.Filled"
+																OnClick="@(() => LoadBracket((TourneyGroup?)null))" />
+												</MudTooltip>
+										</MudItem>
+									} else
+									{
+										<MudItem xs="12">
+											<MudSelect T="TourneyGroup"
+													Value="@ActiveBracket"
+													Label="My Brackets"
+													Variant="Variant.Filled"
+													Class="custom-input"
+													ValueChanged="LoadBracket"
+													ToStringFunc="@(x => x == null ? "" : $"{x.Id} ({GetBracketPoints(x)} pts)")">
+												@foreach (var b in UserBrackets)
+												{
+													<MudSelectItem Value="@b"/>
+												}
+											</MudSelect>
+										</MudItem>
+									}
+								</MudGrid>
+							</MudItem>
+						} else
+						{
+							<MudItem xs="12">
+								<MudButton Color="Color.Primary"
+										Variant="Variant.Filled"
+										StartIcon="@Icons.Material.Filled.Add"
+										@onclick="() => LoadBracket((TourneyGroup?)null)">
+									New Bracket
+								</MudButton>
+							</MudItem>
+						}
+					</MudGrid>
+				</MudPaper>
+			</MudItem>
+		</MudGrid>
+		<MudGrid>
+			<MudItem xs="12">
+				<!-- Full NCAA Bracket Layout -->
+				<div class="bracket-body">
+					<div class="bracket">
+						@foreach (var regionalMatchup in RegionalMatchupGroups)
+						{
+							<div class="region @regionalMatchup.RegionalMatchupDetails.RegionalClass">
+								@if(@regionalMatchup.RegionalMatchupDetails.RegionalClass == "final-four")
+								{									
+									<!-- Champion -->
+									<div class="matchup champion champion-title @GetChampionCssClass()">Champion: @Champion</div>
+								}
+								@foreach (var matchupGroup in regionalMatchup.RegionalMatchupDetails.RegionalMatchups)
+								{
+									<ul class="matchup @matchupGroup.Matchup.MatchupClass">
+										<li @onclick='(() => Winner(matchupGroup.Matchup, 1))'
+											class="team team-top @GetTeamCssClass(regionalMatchup.Id, matchupGroup.Id, matchupGroup.Matchup.Team1.Name, 1)">
+											@matchupGroup.Matchup.Team1.Seed @matchupGroup.Matchup.Team1.Name
+										</li>
+
+										<li @onclick='(() => Winner(matchupGroup.Matchup, 2))'
+											class="team team-bottom @GetTeamCssClass(regionalMatchup.Id, matchupGroup.Id, matchupGroup.Matchup.Team2.Name, 2)">
+											@matchupGroup.Matchup.Team2.Seed @matchupGroup.Matchup.Team2.Name
+										</li>
+									</ul>
+								}
+							</div>
+						}
+					</div>
+				</div>
+			</MudItem>
+		</MudGrid>
+	</MudContainer>
 }
 
 @code 
 {
-    [Parameter] public string? Gender { get; set; }
-    private string? GenderBracketId { get; set; }
-    private string? GenderHistoricalStatsId { get; set; }
-    private string? GenderFiveThirtyEightOddsId { get; set; }
-    private bool IsLoading { get; set; } = true;
-    private List<RegionalMatchupGroup> RegionalMatchupGroups = new();
-    private List<RegionalMatchupGroup> OfficialBracket = new();
-    private List<StatDetails> HistoricalStats = new();
-    private List<StatDetails> FiveThirtyEightOdds = new();
-    private string Champion = "";
-    private string StatOption = "Mathmatical";
-    private bool HideAlert = true;
-    private string AlertMessage = "";
-    private bool IsAuthenticated = false;
-    private string BracketName = "";
-    private List<TourneyGroup> UserBrackets = new();
-    private TourneyGroup? ActiveBracket;
-    private bool MaxEntries;
+	[Parameter] public string? Gender { get; set; }
+	private string? GenderBracketId { get; set; }
+	private string? GenderHistoricalStatsId { get; set; }
+	private string? GenderFiveThirtyEightOddsId { get; set; }
+	private string? GenderAiStatsFile { get; set; }
+	private bool IsLoading { get; set; } = true;
+	private List<RegionalMatchupGroup> RegionalMatchupGroups = new();
+	private TourneyGroup OfficialBracket = new();
+	private List<StatDetails> HistoricalStats = new();
+	private List<StatDetails> FiveThirtyEightOdds = new();
+	private Dictionary<string, TeamStats> AiStats = new();
+	private string Champion = "";
+	private string StatOption = "AI";
+	private string BracketName = "";
+	private List<TourneyGroup> UserBrackets = new();
+	private TourneyGroup? ActiveBracket;
+	private bool MaxEntries;
+	private bool CanEditBracket;
+	private double ChaosLevel { get; set; } = 0.3;
+	private bool ShowChaos = false;
 
+	private void GetChaosClass()
+	{
+		if(StatOption == "AI"){
+			this.ShowChaos = true;
+		} else{
+			this.ShowChaos = false;
+		}
+		StateHasChanged();
+	}
+
+    private string GetChaosLabel() => ChaosLevel switch
+    {
+        <= 0.10 => "Chalk City",
+        <= 0.35 => "Realistic AI",
+        <= 0.65 => "Upset Alert",
+        <= 0.85 => "Cinderella Run",
+        _       => "Total March Madness"
+    };
+
+    private Color GetChaosColor() => ChaosLevel switch
+    {
+        <= 0.15 => Color.Info,
+        <= 0.45 => Color.Success,
+        <= 0.75 => Color.Warning,
+        _       => Color.Error
+    };
+
+    private async Task SetCanEditBracket()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        if(user?.Identity == null)
+        {
+            CanEditBracket = false;
+            return;
+        }
+
+        // Admins always have write access
+        if (user.Identity.IsAuthenticated && user.IsInRole("Admin"))
+        {
+            CanEditBracket = true;
+            return;
+        }
+
+        // Load toggle settings from Firestore
+        var settings = await JS.InvokeAsync<Dictionary<string, object>>("getBracketPermissions");
+
+        bool writeEnabled = Gender switch
+        {
+            "MensBracket" => settings.TryGetValue("MensBracketWriteEnabled", out var m) && (bool)m,
+            "WomensBracket" => settings.TryGetValue("WomensBracketWriteEnabled", out var w) && (bool)w,
+            _ => false
+        };
+
+        if (!writeEnabled)
+        {
+            CanEditBracket = false;
+            return;
+        }
+    }
 
     private async void AutoFill(){
-        HideAlert = true;
         var rand = new Random();
         foreach(var regionalMatchup in RegionalMatchupGroups){
             foreach(var regional in regionalMatchup.RegionalMatchupDetails.RegionalMatchups){
@@ -179,7 +334,7 @@
         var Seed1 = matchup.Team1.Seed;
         var Seed2 = matchup.Team2.Seed;
         if(StatOption=="Mathmatical"){
-            return Math.Round(((double)Seed2.GetValueOrDefault() / ((double)Seed1.GetValueOrDefault() + (double)Seed2.GetValueOrDefault())),2);
+            return Math.Round(((double)Seed2 / ((double)Seed1 + (double)Seed2)),2);
         } else if(StatOption=="Coin Flip"){
             return .50;
         } else if(StatOption=="Random"){
@@ -191,9 +346,17 @@
             return Math.Round((FiveThirtyEightOdds.First(s => s.Id == Team1Name).Stats.First(x => x.Id == Round).Probability) 
                 / (FiveThirtyEightOdds.First(s => s.Id == Team1Name).Stats.First(x => x.Id == Round).Probability 
                 + FiveThirtyEightOdds.First(x => x.Id == Team2Name).Stats.First(x => x.Id == Round).Probability),2);
+        } else if (StatOption == "AI"){
+            var team1Name = FormatTeamName(matchup.Team1.Name);
+            var team2Name = FormatTeamName(matchup.Team2.Name);
+            AiStats.TryGetValue(team1Name+"", out var team1);
+            AiStats.TryGetValue(team2Name+"", out var team2);
+            var division = Gender == Constants.URL_MENS ? TournamentDivision.Mens : TournamentDivision.Womens;
+            var stat = BracketAiService.GetWinProbability(team1!, team2!, division, ChaosLevel);
+            return stat;
         } else {
-            return HistoricalStats.First(s => s.Id == Convert.ToString(Seed1.GetValueOrDefault()))
-                .Stats.First(x => x.Id == Seed2.GetValueOrDefault()).Probability;
+            return HistoricalStats.First(s => s.Id == Convert.ToString(Seed1))
+                .Stats.First(x => x.Id == Seed2).Probability;
         }
     }
 
@@ -213,95 +376,99 @@
         return 7;
     }
 
-    private string FormatTeamName(string? TeamName){
-        return TeamName?.Split('/')[0] ?? "";
-    }
+    private string FormatTeamName(string? TeamName) => (TeamName?.Split('/')[0] ?? "")
+        .Replace('’', '\'')
+        .Trim();
 
     private void Winner(Matchup matchup, int team){
-        var winningTeam = team==1? matchup.Team1: matchup.Team2;
-        var regional = matchup.NextMatchup>60? 5: matchup.Regional;
+        if(!CanEditBracket) return;
 
-        if(matchup.NextMatchup==0){
-            Champion = winningTeam.Name ?? "";
-        }else if(matchup.NextMatchupTeam==1){
-            var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
-            if(!string.IsNullOrEmpty(m.Team1.Name) && m.Team1.Name != winningTeam.Name){
-                RemoveTeam(m,1,m.Team1.Name);
-            }
-            m.Team1 = winningTeam;
-        }else {
-            var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
-            if(!string.IsNullOrEmpty(m.Team2.Name) && m.Team2.Name != winningTeam.Name){
-                RemoveTeam(m,2,m.Team2.Name);
-            }
-            m.Team2 = winningTeam;			
-        }
-    }
+		var winningTeam = team==1? matchup.Team1: matchup.Team2;
+		var regional = matchup.NextMatchup>60? 5: matchup.Regional;
 
-    private void RemoveTeam(Matchup matchup, int team, string teamName){
-        var regional = matchup.NextMatchup>60? 5: matchup.Regional;
+		if(matchup.NextMatchup==0){
+			Champion = winningTeam.Name ?? "";
+		}else if(matchup.NextMatchupTeam==1){
+			var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
+			if(!string.IsNullOrEmpty(m.Team1.Name) && m.Team1.Name != winningTeam.Name){
+				RemoveTeam(m,1,m.Team1.Name);
+			}
+			m.Team1 = winningTeam;
+		}else {
+			var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
+			if(!string.IsNullOrEmpty(m.Team2.Name) && m.Team2.Name != winningTeam.Name){
+				RemoveTeam(m,2,m.Team2.Name);
+			}
+			m.Team2 = winningTeam;			
+		}
+	}
 
-        if(matchup.NextMatchup==0){
-            Champion = "";
-        }else if(matchup.NextMatchupTeam==1){
-            var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
-            if(!string.IsNullOrEmpty(m.Team1.Name) && m.Team1.Name == teamName){
-                m.Team1 = new Team(){};
-                RemoveTeam(m,1,teamName);
-            }
-        }else {
-            var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
-            if(!string.IsNullOrEmpty(m.Team2.Name) && m.Team2.Name == teamName){
-                m.Team2 = new Team(){};
-                RemoveTeam(m,2,teamName);
-            }
-        }
-    }
+	private void RemoveTeam(Matchup matchup, int team, string teamName){
+		var regional = matchup.NextMatchup>60? 5: matchup.Regional;
 
-    private void Clear(){
-        foreach(var tourneyMatchup in RegionalMatchupGroups){
-            foreach(var regionalMatchup in tourneyMatchup.RegionalMatchupDetails.RegionalMatchups.Where(r => r.Id > 32)){
-                regionalMatchup.Matchup.Team1 = new Team(){};
-                regionalMatchup.Matchup.Team2 = new Team(){};
-            }
-        }
-        Champion = "";
-        HideAlert = true;
-    }
+		if(matchup.NextMatchup==0){
+			Champion = "";
+		}else if(matchup.NextMatchupTeam==1){
+			var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
+			if(!string.IsNullOrEmpty(m.Team1.Name) && m.Team1.Name == teamName){
+				m.Team1 = new Team(){};
+				RemoveTeam(m,1,teamName);
+			}
+		}else {
+			var m = RegionalMatchupGroups.First(t => t.Id == regional).RegionalMatchupDetails.RegionalMatchups.First(r => r.Id == matchup.NextMatchup).Matchup;
+			if(!string.IsNullOrEmpty(m.Team2.Name) && m.Team2.Name == teamName){
+				m.Team2 = new Team(){};
+				RemoveTeam(m,2,teamName);
+			}
+		}
+	}
 
-    private string GetTeamCssClass(int regionId, int matchupId, string? teamName, int teamNumber)
-    {
-        // Find the matching region in the official bracket
-        var officialRegion = OfficialBracket
-            .FirstOrDefault(r => r.Id == regionId);
+	private void Clear(){
+		foreach(var tourneyMatchup in RegionalMatchupGroups){
+			foreach(var regionalMatchup in tourneyMatchup.RegionalMatchupDetails.RegionalMatchups.Where(r => r.Id > 32)){
+				regionalMatchup.Matchup.Team1 = new Team(){};
+				regionalMatchup.Matchup.Team2 = new Team(){};
+			}
+		}
+		Champion = "";
+	}
 
-        if (officialRegion == null)
-            return "";
+	private string GetTeamCssClass(int regionId, int matchupId, string? teamName, int teamNumber)
+	{
+		// Find the matching region in the official bracket
+		var officialRegion = OfficialBracket.RegionalMatchupGroups
+			.FirstOrDefault(r => r.Id == regionId);
 
-        // Find the matching matchup
-        var officialMatchup = officialRegion.RegionalMatchupDetails.RegionalMatchups
-            .FirstOrDefault(m => m.Id == matchupId);
+		if (officialRegion == null)
+			return "";
 
-        if (officialMatchup == null || officialMatchup.Matchup.Round == 1 
-            || (teamNumber == 1 && string.IsNullOrWhiteSpace(officialMatchup.Matchup.Team1.Name))
-            || (teamNumber == 2 && string.IsNullOrWhiteSpace(officialMatchup.Matchup.Team2.Name)))
-            return "";
+		// Find the matching matchup
+		var officialMatchup = officialRegion.RegionalMatchupDetails.RegionalMatchups
+			.FirstOrDefault(m => m.Id == matchupId);
 
-        // Determine the official winner
-        // Compare the team name to the official winner
-        if (officialMatchup.Matchup.Team1.Name == teamName || officialMatchup.Matchup.Team2.Name == teamName)
-            return "correct-pick";
+		if (officialMatchup == null || officialMatchup.Matchup.Round == 1 
+			|| (teamNumber == 1 && string.IsNullOrWhiteSpace(officialMatchup.Matchup.Team1.Name))
+			|| (teamNumber == 2 && string.IsNullOrWhiteSpace(officialMatchup.Matchup.Team2.Name)))
+			return "";
 
-        return "wrong-pick";
-    }
+		// Determine the official winner
+		// Compare the team name to the official winner
+		if (officialMatchup.Matchup.Team1.Name == teamName || officialMatchup.Matchup.Team2.Name == teamName)
+			return "correct-pick";
 
-    private int GetBracketPoints(TourneyGroup bracket) => HelperFunctions.GetBracketPoints(OfficialBracket, bracket);
+		return "wrong-pick";
+	}
 
-    private void StatOptionChanged(ChangeEventArgs e){
-		StatOption = e?.Value?.ToString() ?? string.Empty;
+	private string GetChampionCssClass() => this.Champion == OfficialBracket.Champion ? "correct-pick" : "wrong-pick";
+
+	private int GetBracketPoints(TourneyGroup bracket) 
+	{
+		var (bracketPoints, bracketPicks) = HelperFunctions.GetBracketPoints(OfficialBracket, bracket);
+		return bracketPoints;
 	}
 
 	async Task<bool> RetrieveStats(){
+		//Historical Stats
 		try{
 			if(string.IsNullOrWhiteSpace(GenderHistoricalStatsId)) return false;
 			var statGroup = new StatGroup();
@@ -318,6 +485,7 @@
 		catch(Exception e){
 			Console.Write(e);
 		}
+		//538 Stats
 		try{
 			if(string.IsNullOrWhiteSpace(GenderFiveThirtyEightOddsId)) return false;
 			var statGroup = new StatGroup();
@@ -334,6 +502,16 @@
 		catch(Exception e){
 			Console.Write(e);
 		}
+		//AI Stats
+		try
+		{
+			var aiList = await Http.GetFromJsonAsync<List<TeamStats>>(GenderAiStatsFile);
+			this.AiStats = aiList!.ToDictionary(t => t.Name);
+		}
+		catch(Exception e)
+		{
+			Console.Write(e);
+		}
 		return true;
 	}
 
@@ -342,10 +520,13 @@
 			var tourneyGroup = new TourneyGroup();
 			var tourneyGroupRs = await JS.InvokeAsync<TourneyGroup>(Constants.FUNCTION_RETRIEVE_BRACKETS, GenderBracketId, tourneyGroup);
 			this.RegionalMatchupGroups = tourneyGroupRs.RegionalMatchupGroups;
-			this.OfficialBracket = tourneyGroupRs.RegionalMatchupGroups
-				.Select(r => r.Clone())   // deep clone each region
-				.ToList();;
-			Console.Write(this.RegionalMatchupGroups);
+			this.OfficialBracket = new TourneyGroup{
+				Champion = tourneyGroupRs.Champion,
+				RegionalMatchupGroups = tourneyGroupRs.RegionalMatchupGroups
+					.Select(r => r.Clone())   // deep clone each region
+					.ToList()
+			};
+			this.Champion = this.OfficialBracket.Champion;
 		}
 		catch(Exception e){
 			Console.Write(e);
@@ -358,8 +539,7 @@
 		try
 		{
 			if(MaxEntries){
-				AlertMessage = "Entry limit reached.";
-				HideAlert = false;
+				Snackbar.Add("Entry limit reached.", Severity.Warning);
 				return false;
 			}
 			// Convert your current bracket into a serializable object
@@ -374,13 +554,11 @@
 
 			UserBrackets.Add(bracketToSave);
 			MaxEntries = UserBrackets.Count > 9;
-			AlertMessage = "Bracket saved successfully!";
-			HideAlert = false;
+			Snackbar.Add("Bracket saved successfully!", Severity.Success);
 		}
 		catch (Exception ex)
 		{
-			AlertMessage = "Error saving bracket.";
-			HideAlert = false;
+			Snackbar.Add("Error saving bracket.", Severity.Error);
 			Console.WriteLine(ex);
 		}
 		return true;
@@ -400,7 +578,7 @@
 		return true;
 	}
 
-	private void LoadBracket(TourneyGroup selected)
+	private void LoadBracket(TourneyGroup? selected)
 	{
 		if(selected == null){
 			NewBracket();
@@ -435,14 +613,17 @@
 			GenderBracketId = Constants.BRACKET_MEN;
 			GenderHistoricalStatsId = Constants.STATS_HISTORIC;
 			GenderFiveThirtyEightOddsId = Constants.STATS_538;
+			GenderAiStatsFile = Constants.STATS_AI_FILE_MEN;
 		}else{
 			GenderBracketId = Constants.BRACKET_WOMEN;
 			GenderHistoricalStatsId = Constants.STATS_HISTORIC_W;
 			GenderFiveThirtyEightOddsId = Constants.STATS_538_W;
+			GenderAiStatsFile = Constants.STATS_AI_FILE_WOMEN;
 		}
 		await RetrieveStats();
 		await RetrieveBracket();
 		await RetrieveUserBrackets();
+		await SetCanEditBracket();
 		IsLoading = false;
 	}
 }

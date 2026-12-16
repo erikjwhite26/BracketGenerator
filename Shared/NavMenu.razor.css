@@ -1,120 +1,90 @@
-/* --------------------------------------------- */
-/* TOP BAR CONTAINER                             */
-/* --------------------------------------------- */
+/* Apply gradient to the actual visible app bar surface */
+:global(.mud-appbar.gradient-background),
+:global(.mud-appbar.gradient-background .mud-toolbar) {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%) !important;
+    color: white !important;
+}
 
+/* Apply gradient to the drawer’s visible surface */
+:global(.mud-drawer.gradient-background .mud-drawer-paper) {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%) !important;
+    color: white !important;
+}
+
+/* Shell container */
+.layout-shell {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top bar */
 .top-row {
     height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
-
-    /* Make the entire bar a flex container */
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
     display: flex;
     align-items: center;
-    padding-left: 0; /* remove Bootstrap padding */
+    justify-content: space-between;
+    padding: 0 1rem;
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
 }
 
-/* Override Bootstrap navbar spacing */
-.top-row.navbar {
-    padding: 0 !important;
-}
-
-/* --------------------------------------------- */
-/* INNER CONTAINER                               */
-/* --------------------------------------------- */
-
-.top-row .container-fluid {
+.brand {
     display: flex;
     align-items: center;
-
-    /* Brand left, toggler right */
-    justify-content: flex-start;
-    position: relative;
-}
-
-/* --------------------------------------------- */
-/* BRAND (March Madness)                         */
-/* --------------------------------------------- */
-
-.navbar-brand {
-    display: flex;
-    align-items: center;
-
-    /* Match nav-item padding (px-3 = 1rem) */
-    padding-left: 1rem;
-
-    height: 3rem; /* same height as nav links */
-    margin: 0;
-
     font-size: 1.2rem;
     color: orange;
 }
 
-/* Align MudBlazor icon with text */
-.navbar-brand .mud-icon-root {
-    font-size: 1.4rem;
-    margin-right: 0.5rem;
-    vertical-align: middle;
+.hamburger {
+    color: white;
 }
 
-/* --------------------------------------------- */
-/* NAV TOGGLER (hamburger)                       */
-/* --------------------------------------------- */
-
-.navbar-toggler {
-    background-color: rgba(255, 255, 255, 0.1);
-
-    /* Position it on the right without affecting centering */
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-/* --------------------------------------------- */
-/* NAV ITEMS (unchanged from your existing CSS)  */
-/* --------------------------------------------- */
-
-.nav-item {
-    font-size: 0.9rem;
-    padding-bottom: 0.5rem;
-}
-
-.nav-item:first-of-type {
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    color: white;
     padding-top: 1rem;
+    border-right: 1px solid rgba(255,255,255,0.15);
 }
 
-.nav-item:last-of-type {
-    padding-bottom: 1rem;
+/* NavMenu styling */
+.mm-navmenu {
+    padding-inline: 0.5rem;
 }
 
-.nav-item ::deep a {
-    color: #d7d7d7;
-    border-radius: 4px;
-    height: 3rem;
-    display: flex;
-    align-items: center;
-    line-height: 3rem;
+:global(.mm-navmenu .mud-nav-link),
+:global(.mm-navmenu .mud-nav-link .mud-nav-link-text) {
+    color: white !important;
 }
 
-.nav-item ::deep a.active {
-    background-color: rgba(255,255,255,0.25);
-    color: white;
+:global(.mm-navmenu .mud-icon-root) {
+    color: inherit !important;
 }
 
-.nav-item ::deep a:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: white;
+:global(.mm-navmenu .mud-nav-link:hover) {
+    background-color: rgba(255,255,255,0.08);
 }
 
-/* --------------------------------------------- */
-/* DESKTOP BEHAVIOR                              */
-/* --------------------------------------------- */
+:global(.mm-navmenu .mud-nav-link.mud-nav-link-active) {
+    background-color: rgba(255,255,255,0.15);
+}
 
+/* Desktop layout */
 @media (min-width: 900px) {
-    .navbar-toggler {
-        display: none;
+    .layout-shell {
+        flex-direction: row;
     }
 
-    .collapse {
-        display: block;
+    .sidebar {
+        display: block !important;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .hamburger {
+        display: none;
     }
 }

@@ -7,7 +7,7 @@ namespace BlazorApp.Data;
 public class RegionalMatchup
 {
 	[FirestoreProperty("RegionalClass")]
-	public string RegionalClass { get; set; }
+	public string RegionalClass { get; set; } = string.Empty;
 	[FirestoreProperty("RegionalMatchups")]
-	public Dictionary<int, Matchup> RegionalMatchups { get; set; }
+	public Dictionary<int, Matchup> RegionalMatchups { get; set; } = [];
 }

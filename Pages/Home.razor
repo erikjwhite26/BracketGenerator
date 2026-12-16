@@ -1,101 +1,110 @@
 @page "/"
 @using BlazorApp.Data;
-@using Microsoft.AspNetCore.Authorization;
 @inject NavigationManager Nav;
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Bracket Challenge</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Large" Class="mt-6 mb-10">
+<MudContainer MaxWidth="MaxWidth.False" Class="page-container">
 
-    <!-- Hero Section -->
-    <MudCard Elevation="3" Class="pa-6 mb-8 home-hero-card">
-        <MudCardContent Class="text-center">
-            <MudText Typo="Typo.h4" Class="home-title">
-                Welcome to Bracketology!
-            </MudText>
+    <!-- Title Card -->
+    <MudContainer MaxWidth="MaxWidth.Large" Class="title-container">
+        <MudCard Elevation="0">
+            <MudCardContent>
+                <MudText Typo="Typo.h3" Class="page-title">
+                    Welcome to the Madness!
+                </MudText>
 
-            <MudText Typo="Typo.subtitle1" Class="home-subtitle">
-                Where data sharpens your instincts and every choice counts.<br/>Step up, make your picks, and compete for the top spot.
-            </MudText>
+                <MudText Typo="Typo.subtitle1" Class="page-subtitle">
+                    Build your perfect bracket, track every upset, and see how your picks stack up in real time.
+                </MudText>
 
-            <AuthorizeView>
-                <NotAuthorized>
-                    <MudButton Variant="Variant.Filled"
-                               Color="Color.Primary"
-                               OnClick="Login"
-                               Class="home-login-btn">
-                        Log In to Get Started
-                    </MudButton>
-                </NotAuthorized>
-            </AuthorizeView>
-        </MudCardContent>
-    </MudCard>
+                <AuthorizeView>
+                    <NotAuthorized>
+                        <MudButton Variant="Variant.Filled"
+                                    Color="Color.Primary"
+                                    OnClick="Login">
+                            Join the Bracket Challenge
+                        </MudButton>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </MudCardContent>
+        </MudCard>
+    </MudContainer>
 
-    <!-- Navigation Cards -->
-    <MudGrid Class="home-card-grid" GutterSize="3">
+    <!-- Navigation Grid -->
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudGrid>
 
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Elevation="3" Class="home-card pa-4" @onclick='() => NavTo($"./bracket/{Constants.URL_MENS}")'>
-                <MudCardContent Class="text-center">
-                    <div class="card-header-inline">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5" Class="m-0">Men's Bracket</MudText>
-                    </div>
-                    <MudText Typo="Typo.body2">Build your men’s bracket, trust your instincts, and see how far your picks can go.</MudText>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="4" Class="pa-4" @onclick='() => NavTo($"./bracket/{Constants.URL_MENS}")'>
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Size="Size.Medium" Class="mr-2 mens-icon" />
+                            <MudText Typo="Typo.h6" Class="m-0">Men's Bracket</MudText>
+                        </div>
+                        <MudText Typo="Typo.body2">
+                            Lock in your men’s picks, ride the upsets, and chase the perfect run.
+                        </MudText>
+                        <MudText Typo="Typo.body2">
+                            Auto-fill, clear, and save your bracket as the madness unfolds.
+                        </MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
 
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="4" Class="pa-4" @onclick='() => NavTo($"./bracket/{Constants.URL_WOMENS}")'>
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Size="Size.Medium" Class="mr-2 womens-icon" />
+                            <MudText Typo="Typo.h6" Class="m-0">Women's Bracket</MudText>
+                        </div>
+                        <MudText Typo="Typo.body2">
+                            Build your women’s bracket and follow every powerhouse and Cinderella story.
+                        </MudText>
+                        <MudText Typo="Typo.body2">
+                            Track performance and see how bold your picks really are.
+                        </MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
 
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Elevation="3" Class="home-card pa-4" @onclick='() => NavTo($"./bracket/{Constants.URL_WOMENS}")'>
-                <MudCardContent Class="text-center">
-                    <div class="card-header-inline">
-                        <MudIcon Icon="@Icons.Material.Filled.SportsBasketball" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5" Class="m-0">Women's Bracket</MudText>
-                    </div>
-                    <MudText Typo="Typo.body2">Create your women’s bracket and join the chase for the perfect run.</MudText>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="4" Class="pa-4" @onclick='() => NavTo("./leaderboard")'>
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Medium" Class="mr-2 leaderboard-icon" />
+                            <MudText Typo="Typo.h6" Class="m-0">Leaderboard</MudText>
+                        </div>
+                        <MudText Typo="Typo.body2">
+                            See who’s on top, who’s surging, and how close you are to the crown.
+                        </MudText>
+                        <MudText Typo="Typo.body2">
+                            Live points, percent correct, and max possible scores.
+                        </MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
 
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Elevation="3" Class="home-card pa-4" @onclick='() => NavTo("./leaderboard")'>
-                <MudCardContent Class="text-center">
-                    <div class="card-header-inline">
-                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5" Class="m-0">Leaderboard</MudText>
-                    </div>
-                    <MudText Typo="Typo.body2">Track how your bracket stacks up against the competition with real time rankings.</MudText>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="4" Class="pa-4" @onclick='() => NavTo("./stats")'>
+                    <MudCardContent>
+                        <div class="card-header-inline">
+                            <MudIcon Icon="@Icons.Material.Filled.PieChart" Size="Size.Medium" Class="mr-2 stats-icon" />
+                            <MudText Typo="Typo.h6" Class="m-0">Stats & Insights</MudText>
+                        </div>
+                        <MudText Typo="Typo.body2">
+                            Dive into matchup data, odds, and trends that turn gut feelings into smart plays.
+                        </MudText>
+                        <MudText Typo="Typo.body2">
+                            Perfect for tinkering before you lock your picks.
+                        </MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
 
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Elevation="3" Class="home-card pa-4" @onclick='() => NavTo("./stats")'>
-                <MudCardContent Class="text-center">
-                    <div class="card-header-inline">
-                        <MudIcon Icon="@Icons.Material.Filled.PieChart" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5" Class="m-0">Stats</MudText>
-                    </div>
-                    <MudText Typo="Typo.body2">Explore the numbers behind the madness. Matchup data, odds, and trends that make picking fun.</MudText>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
-
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Elevation="3" Class="home-card pa-4" @onclick='() => NavTo("./about")'>
-                <MudCardContent Class="text-center">
-                    <div class="card-header-inline">
-                        <MudIcon Icon="@Icons.Material.Filled.Info" Size="Size.Medium" Class="mr-2" />
-                        <MudText Typo="Typo.h5" Class="m-0">About</MudText>
-                    </div>
-                    <MudText Typo="Typo.body2">See how the bracket builder works and unlock everything you need to make winning picks.</MudText>
-                </MudCardContent>
-            </MudCard>
-        </MudItem>
-
-    </MudGrid>
+        </MudGrid>
+    </MudContainer>
 
 </MudContainer>
 
@@ -103,69 +112,3 @@
     private void NavTo(string url) => Nav.NavigateTo(url);
     private void Login() => Nav.NavigateTo("./login");
 }
-
-<style>
-/* --------------------------------------------- */
-/* HERO CARD                                      */
-/* --------------------------------------------- */
-.home-hero-card {
-    background-color: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(4px) !important;
-    color: black !important;
-    border-radius: 12px !important;
-    overflow: visible !important;
-    text-align: left;
-}
-
-.home-title {
-    margin-bottom: 8px;
-}
-
-.home-subtitle {
-    opacity: 0.9;
-    margin-bottom: 20px;
-}
-
-.home-login-btn {
-    margin-top: 10px;
-}
-
-.card-header-inline {
-    display: flex;
-    align-items: center;
-    justify-content: left; /* keeps it centered like your original layout */
-}
-
-/* --------------------------------------------- */
-/* NAVIGATION CARDS                               */
-/* --------------------------------------------- */
-.home-card-grid {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.home-card-grid > .mud-item {
-    display: flex;
-}
-
-.home-card {
-    border-radius: 12px !important;
-    background-color: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(4px) !important;
-    cursor: pointer !important;
-    /* Required because MudBlazor reset strips transitions */
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-    /* Required so hover shadows aren’t clipped */
-    overflow: visible !important;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-/* Hover effect */
-.home-card:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.22) !important;
-}
-</style>
