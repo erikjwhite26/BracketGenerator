@@ -26,7 +26,14 @@ jobs:
     # publishes Blazor project to the release-folder
     - name: Publish .NET Core Project
       run: dotnet publish BlazorApp.csproj -c Release -o release --nologo
-    
+
+    # check to see if the basketball image is in the artifact
+    - name: Verify Published Images
+      run: |
+        echo "Checking for basketball.png..."
+        find release/wwwroot -iname "*basketball*" -print
+        ls -la release/wwwroot
+
     # changes the base-tag in index.html from '/' to 'BracketGenerator' to match GitHub Pages repository subdirectory
     - name: Change base-tag in index.html from / to BracketGenerator
       run: sed -i 's/<base href="\/" \/>/<base href="\/BracketGenerator\/" \/>/g' release/wwwroot/index.html
